@@ -1,6 +1,6 @@
 # netinf
 
-(Version 0.1.3, updated on 2026-11-9)
+(Version 0.1.4, updated on 2026-12-4)
 
 **(Work-in-progress. Not ready for use)**
 
