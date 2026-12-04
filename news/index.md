@@ -1,5 +1,9 @@
 # Changelog
 
+## netinf 0.1.4
+
+- Revised the package description.
+
 ## netinf 0.1.3
 
 - Modify the examples to reduce runtime.
