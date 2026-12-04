@@ -4,9 +4,9 @@
 \name{netinf-package}
 \alias{netinf}
 \alias{netinf-package}
-\title{netinf: Diagnostic Influetial cases for Network Analysis}
+\title{netinf: Diagnostic Influential cases for Network Analysis}
 \description{
-\code{netinf} provides tools to identify influential cases in psychological
+\code{netinf} identifies influential cases in psychological
 network analysis. Built on 'bootnet' (Epskamp, Borsboom, and Fried, 2018)
 \url{doi:10.3758/s13428-017-0862-1}, it reuses the same bootstrap samples
 to perform case influence diagnostics, avoiding a separate bootstrap step.
@@ -67,7 +67,7 @@ visualization and centrality.
 data("test_data", package = "netinf")
 
 # All-in-one workflow
-\dontrun{
+\donttest{
 set.seed(1)
 diag <- influence_diagnostic(
   data               = test_data,
