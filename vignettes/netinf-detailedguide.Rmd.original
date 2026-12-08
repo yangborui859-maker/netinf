@@ -400,10 +400,6 @@ Columns:
 - `n_edges_disappeared`, `n_edges_appeared`, `n_edges_reversed`: counts of
   structural changes
 
-## Interpreting the output
-
-*Coming soon.After running*
-
 ## Summarize influence by edge
 
 `calculate_edge_influence()` reuses the fitted networks from a `looAnalysis`
@@ -429,17 +425,49 @@ denominator for the proportions is `n_cases` in both designs. In complete
 LOO it equals `n_total_cases`. The proportions describe sensitivity to
 deletion in the observed sample.
 
-The function requires complete LOO by default. To reuse the three selected
-deletions in `loo_res`, set `require_complete = FALSE`. The function warns
-about incomplete coverage and uses those three deletions.
+In this example, we perform separate single-case deletions for all cases.
 
-```{r edge-influence-summary, eval = FALSE}
-edge_inf <- calculate_edge_influence(loo_res, require_complete = FALSE)
+```{r complete-loo, include = FALSE}
+loo_all <- leave_one_out_analysis(
+  influence_result = empic,
+  data             = data,
+  direction        = "both",
+  default          = "EBICglasso",
+  verbose          = FALSE
+)
+```
+
+The resulting LOO networks are passed to `calculate_edge_influence()`.
+
+```{r edge-influence-summary}
+edge_inf <- calculate_edge_influence(loo_all)
+
 edge_inf[c("n_cases", "n_total_cases", "complete_loo")]
-edge_summary <- subset(edge_inf$summary, node1 == "x2" & node2 == "x6")
-edge_details <- subset(edge_inf$details, node1 == "x2" & node2 == "x6")
-edge_summary[, c("max_abs_change", "most_influential_case", "n_max_ties")]
-subset(edge_details, change_type == "disappearance", select = case_id)
+
+head(edge_inf$summary)
+```
+
+Researchers can also examine a specific edge of substantive interest.
+For example, consider the edge between `x2` and `x6`.
+
+```{r edge-influence-details}
+edge_summary <- subset(
+  edge_inf$summary,
+  node1 == "x2" & node2 == "x6"
+)
+
+edge_details <- subset(
+  edge_inf$details,
+  node1 == "x2" & node2 == "x6"
+)
+
+edge_summary
+
+subset(
+  edge_details,
+  change_type == "disappearance",
+  select = case_id
+)
 ```
 
 For the `x2`–`x6` edge, the summary identifies the case with the largest
@@ -449,22 +477,34 @@ a full-sample weight of 0.20, a deletion that produces zero makes the edge
 disappear with an absolute change of 0.20. A deletion that produces −0.10
 reverses the sign with an absolute change of 0.30.
 
-Plot the sign proportions across edges or the signed weight changes for
-one edge. Both plots show how many cases were evaluated.
+### Visualizing edge-level influence
 
-```{r edge-influence-plots, eval = FALSE}
+The following plots display the sign proportions across edges and the
+signed weight changes for a selected edge, respectively.
+
+```{r edge-inclusion-plot, fig.height = 8}
 edge_inclusion_plot(edge_inf)
+```
+
+```{r edge-specific-influence-plot}
 edge_influence_plot(edge_inf, "x2", "x6")
 ```
 
-For complete LOO, use the default case selection when fitting the networks.
+### Selected-case LOO
 
-```{r eval = FALSE}
-loo_all <- leave_one_out_analysis(empic, data,
-                                  direction = "both", default = "EBICglasso",
-                                  verbose = FALSE)
-edge_all <- calculate_edge_influence(loo_all)
+Alternatively, researchers may focus on a subset of candidate influential
+cases. For example, the three selected deletions in `loo_res` can be
+reused by setting `require_complete = FALSE`.
+
+```{r selected-case-edge-influence, eval = FALSE}
+edge_selected <- calculate_edge_influence(
+  loo_res,
+  require_complete = FALSE
+)
 ```
+
+In this case, the function issues a warning about incomplete coverage,
+and all proportions are calculated using only the evaluated cases.
 
 ## Possible pitfalls
 
