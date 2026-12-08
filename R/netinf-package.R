@@ -16,6 +16,9 @@
 #' All four steps can be run manually, or through a single all-in-one
 #' function, [influence_diagnostic()].
 #'
+#' [calculate_edge_influence()] summarizes edge inclusion, signs, weight
+#' changes, and structural changes across fitted single-case deletion networks.
+#'
 #' @section Getting started:
 #' The recommended workflow:
 #'
@@ -26,12 +29,18 @@
 #'
 #' Or run all four steps in one call with [influence_diagnostic()].
 #'
+#' For edge-level diagnostics, pass the single-case leave-one-out result from
+#' [leave_one_out_analysis()] or an `influenceDiagnostic` object containing
+#' such a result to [calculate_edge_influence()].
+#'
 #' See `vignette("netinf-quickstart", package = "netinf")` for a quick start,
 #' or `vignette("netinf-detailedguide", package = "netinf")`for a full walkthrough.
 #'
 #' @section Visualization:
 #' * [influence_plot()] — plot of empirical influence values
 #' * [loo_plot()] — plot of leave one out analysis
+#' * [edge_inclusion_plot()] displays edge sign proportions across deletion fits.
+#' * [edge_influence_plot()] displays case-specific weight changes for one edge.
 #' * [gcds_plot()] — gCD vs centrality change
 #' * [gcds_md_plot()] — bubble plot with Mahalanobis distance
 #'
@@ -54,7 +63,7 @@
 #' set.seed(1)
 #' diag <- influence_diagnostic(
 #'   data               = test_data,
-#'   nBoots             = 50,
+#'   nBoots             = 100,
 #'   top_n              = 3,
 #'   centrality_metrics = c("Strength", "Closeness", "Betweenness"),
 #'   default            = "EBICglasso",
@@ -66,7 +75,7 @@
 #' set.seed(1)
 #' boot_res <- bootnet_with_indices(
 #'   test_data,
-#'   nBoots  = 50,  # Use nBoots = 5000 or more in practice; 50 here for speed.
+#'   nBoots  = 100,  # Use nBoots = 5000 or more in practice; 100 here for speed.
 #'   default = "EBICglasso"
 #' )
 #' boot_res

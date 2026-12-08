@@ -8,8 +8,11 @@ test_that("a1: single case returns looAnalysis with expected fields", {
 
   expect_s3_class(res, "looAnalysis")
   expect_named(res, c("results", "summary", "case_ids", "n_cases",
+                      "n_total_cases", "node_names",
                       "selection_method", "direction", "full_network", "reduced_networks"),
                ignore.order = TRUE)
+  expect_equal(res$n_total_cases, nrow(shared_data))
+  expect_identical(res$node_names, colnames(shared_data))
 })
 
 test_that("a2: multiple cases return looMultiAnalysis", {
@@ -20,6 +23,52 @@ test_that("a2: multiple cases return looMultiAnalysis", {
   )
 
   expect_s3_class(res, "looMultiAnalysis")
+})
+
+test_that("edge influence reuses fitted EBICglasso graphs and original case IDs", {
+  loo <- shared_loo
+  expect_warning(out <- calculate_edge_influence(loo, require_complete = FALSE),
+                 "Incomplete LOO")
+  full <- loo$full_network$graph
+  reduced <- loo$reduced_networks[[1L]]$graph
+  edge_index <- upper.tri(full)
+
+  expect_equal(out$n_total_cases, nrow(shared_data_small))
+  expect_equal(nrow(out$summary), choose(ncol(shared_data_small), 2L))
+  expect_equal(out$details$case_id, rep(loo$case_ids[1L], sum(edge_index)))
+  expect_equal(out$summary$full_weight, full[edge_index])
+  expect_equal(out$details$loo_weight, reduced[edge_index])
+  expect_equal(out$details$weight_change, full[edge_index] - reduced[edge_index])
+  expect_setequal(c(out$summary$node1, out$summary$node2), colnames(shared_data_small))
+})
+
+test_that("case deletion uses fitted network labels when data columns are unnamed", {
+  data("test_data", package = "netinf", envir = environment())
+  unnamed_data <- unname(as.matrix(test_data))
+  influence <- rep(0, nrow(unnamed_data))
+  loo <- leave_one_out_analysis(influence, unnamed_data, remove_cases = 100L,
+                                default = "EBICglasso", verbose = FALSE)
+  lmo <- leave_one_out_analysis(influence, unnamed_data, remove_cases = c(99L, 100L),
+                                default = "EBICglasso", verbose = FALSE)
+  expect_s3_class(loo, "looAnalysis")
+  expect_s3_class(lmo, "looMultiAnalysis")
+
+  expect_labeled_disappearances <- function(result, disappeared) {
+    full <- result$full_network$graph
+    reduced <- result$reduced_networks[[1L]]$graph
+    edges <- which(upper.tri(full) & full != 0 & reduced == 0, arr.ind = TRUE)
+    labels <- colnames(full)
+    expect_gt(nrow(edges), 0L)
+    expect_identical(sub(" : .*", "", trimws(disappeared)),
+                     paste(labels[edges[, 1L]], "--", labels[edges[, 2L]]))
+  }
+  expect_labeled_disappearances(loo, loo$results[[1L]]$structure_changes$disappeared)
+  expect_labeled_disappearances(lmo, lmo$structure_changes$disappeared)
+
+  expect_warning(out <- calculate_edge_influence(loo, require_complete = FALSE),
+                 "Incomplete LOO")
+  expect_identical(out$case_ids, 100L)
+  expect_setequal(c(out$summary$node1, out$summary$node2), colnames(loo$full_network$graph))
 })
 
 # b1: influence_result must be numeric

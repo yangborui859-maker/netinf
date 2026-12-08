@@ -1,3 +1,6 @@
+# Setup runs before helper files in current versions of testthat.
+source("helper-data.R", local = TRUE)
+
 shared_data <- make_test_data(n = 100, seed = 1)
 shared_data_small <- make_test_data(n = 40, seed = 11)
 set.seed(1)

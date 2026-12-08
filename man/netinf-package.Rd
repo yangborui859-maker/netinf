@@ -24,6 +24,9 @@ generalized Cook's distance.
 
 All four steps can be run manually, or through a single all-in-one
 function, \code{\link[=influence_diagnostic]{influence_diagnostic()}}.
+
+\code{\link[=calculate_edge_influence]{calculate_edge_influence()}} summarizes edge inclusion, signs, weight
+changes, and structural changes across fitted single-case deletion networks.
 }
 \section{Getting started}{
 
@@ -37,6 +40,10 @@ The recommended workflow:
 
 Or run all four steps in one call with \code{\link[=influence_diagnostic]{influence_diagnostic()}}.
 
+For edge-level diagnostics, pass the single-case leave-one-out result from
+\code{\link[=leave_one_out_analysis]{leave_one_out_analysis()}} or an \code{influenceDiagnostic} object containing
+such a result to \code{\link[=calculate_edge_influence]{calculate_edge_influence()}}.
+
 See \code{vignette("netinf-quickstart", package = "netinf")} for a quick start,
 or \code{vignette("netinf-detailedguide", package = "netinf")}for a full walkthrough.
 }
@@ -46,6 +53,8 @@ or \code{vignette("netinf-detailedguide", package = "netinf")}for a full walkthr
 \itemize{
 \item \code{\link[=influence_plot]{influence_plot()}} — plot of empirical influence values
 \item \code{\link[=loo_plot]{loo_plot()}} — plot of leave one out analysis
+\item \code{\link[=edge_inclusion_plot]{edge_inclusion_plot()}} displays edge sign proportions across deletion fits.
+\item \code{\link[=edge_influence_plot]{edge_influence_plot()}} displays case-specific weight changes for one edge.
 \item \code{\link[=gcds_plot]{gcds_plot()}} — gCD vs centrality change
 \item \code{\link[=gcds_md_plot]{gcds_md_plot()}} — bubble plot with Mahalanobis distance
 }
@@ -71,7 +80,7 @@ data("test_data", package = "netinf")
 set.seed(1)
 diag <- influence_diagnostic(
   data               = test_data,
-  nBoots             = 50,
+  nBoots             = 100,
   top_n              = 3,
   centrality_metrics = c("Strength", "Closeness", "Betweenness"),
   default            = "EBICglasso",
@@ -83,7 +92,7 @@ diag
 set.seed(1)
 boot_res <- bootnet_with_indices(
   test_data,
-  nBoots  = 50,  # Use nBoots = 5000 or more in practice; 50 here for speed.
+  nBoots  = 100,  # Use nBoots = 5000 or more in practice; 100 here for speed.
   default = "EBICglasso"
 )
 boot_res

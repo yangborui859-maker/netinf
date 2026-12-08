@@ -28,7 +28,7 @@ This package contains the following three main parts:
 
 1. **Core components**: extracting case indices from bootstrap samples → computing empirical influence values → leave-one-out validation → computing centrality gCD
 2. **All-in-one function**: `influence_diagnostic()` performs all of the above in one call
-3. **Visualization**: three `plot` functions
+3. **Visualization**: plots for case, edge, and centrality diagnostics
 
 ## Table of contents
 
@@ -36,6 +36,7 @@ This package contains the following three main parts:
 - [Step 1: bootnet_with_indices](#step-1)
 - [Step 2: calculate_empirical_influence](#step-2)
 - [Step 3: leave_one_out_analysis](#step-3)
+  - [Summarize influence by edge](#summarize-influence-by-edge)
 - [Step 4: calculate_centrality_gCD](#step-4)
 - [All-in-one: influence_diagnostic](#all-in-one)
 - [Visualization](#visualization)
@@ -298,16 +299,17 @@ $\hat{G}^{(-i)}$ (or $\hat{G}^{(-S)}$) is compared to the full-sample network
 $\hat{G}$ on several dimensions:
 
 - **Global strength**: how much does the sum of absolute edge weights change?
-- **Edges disappeared**: present in $\hat{G}$, zero in $\hat{G}^{(-i)}$?
-- **Edges appeared**: zero in $\hat{G}$, present in $\hat{G}^{(-i)}$?
-- **Edges reversed sign**: which edge would be opposite direction?
+- **Disappearance** occurs when a nonzero weight becomes zero.
+- **Appearance** occurs when a zero weight becomes nonzero.
+- **Sign reversal** occurs when a positive weight becomes negative or a
+  negative weight becomes positive.
 
 ### Three selection methods
 
-The function needs to know **which cases to remove**. Supply one of three
-options: `remove_cases` (manual IDs), `threshold` (select by magnitude), or
-`top_n` (select the top N by magnitude). If **none** is supplied, the
-function defaults to **all cases**
+Choose cases with `remove_cases`, `threshold`, or `top_n`. Leave all three
+arguments unset with the default `direction = "both"` to evaluate every
+case individually. The table shows how the selection arguments work with
+that default.
 
 | Method | Argument | Behavior |
 |---|---|---|
@@ -320,19 +322,21 @@ If more than one is supplied, the priority is **`remove_cases` > `threshold`
 
 ### Direction
 
-For `threshold` and `top_n`, the `direction` argument controls which tail of
-the influence distribution to select:
+The `direction` argument filters cases using their empirical influence scores
+from Step 2. It applies to `threshold`, `top_n`, and the default selection
+used when all three case selection arguments are unset.
 
-- `"both"`: use $|\text{influence}|$ (default)
-- `"positive"`: only cases that increase global strength
-- `"negative"`: only cases that decrease global strength
+- `"both"` uses absolute scores.
+- `"positive"` selects cases with positive scores.
+- `"negative"` selects cases with negative scores.
 
 ### Two output classes
 
-- **One case removed at a time** (`remove_cases` has length 1, or
-  `threshold` / `top_n` produce one candidate): returns `looAnalysis`
-- **Multiple cases removed simultaneously** (`remove_cases` has length > 1):
-  returns `looMultiAnalysis`
+- **Separate single-case deletions** return `looAnalysis`. This includes
+  one manually selected case, any number of cases selected by `threshold`
+  or `top_n`, and the default run over all cases.
+- **One simultaneous deletion** of multiple cases with `remove_cases`
+  returns `looMultiAnalysis`.
 
 ## Basic usage
 
@@ -399,6 +403,68 @@ Columns:
 ## Interpreting the output
 
 *Coming soon.After running*
+
+## Summarize influence by edge
+
+`calculate_edge_influence()` reuses the fitted networks from a `looAnalysis`
+object. It includes all $p(p-1)/2$ possible undirected edges among $p$ nodes, including edges
+whose estimated weights are zero in every fit. The `summary` table has
+one row per edge. The `details` table has one row per edge and evaluated
+deletion, with the original case ID, both weights, and their signed
+difference (full-sample weight minus case-deleted weight).
+
+`inclusion_prop` is the fraction of evaluated LOO fits with a nonzero
+weight. `positive_prop`, `negative_prop`, and `zero_prop` are the fractions
+with a weight greater than, less than, or exactly equal to zero.
+These proportions use the unrounded edge weights. The positive and
+negative proportions add up to inclusion, and all three sign proportions
+add up to one. The summary also counts disappearances, appearances, and
+sign reversals relative to the full-sample weight.
+
+Complete LOO fits a network after removing each original case individually.
+Selected-case LOO runs separate deletions for a subset of cases.
+`n_cases` gives the number of evaluated deletions, `n_total_cases` gives the
+original sample size, and `complete_loo` indicates full coverage. The
+denominator for the proportions is `n_cases` in both designs. In complete
+LOO it equals `n_total_cases`. The proportions describe sensitivity to
+deletion in the observed sample.
+
+The function requires complete LOO by default. To reuse the three selected
+deletions in `loo_res`, set `require_complete = FALSE`. The function warns
+about incomplete coverage and uses those three deletions.
+
+```{r edge-influence-summary, eval = FALSE}
+edge_inf <- calculate_edge_influence(loo_res, require_complete = FALSE)
+edge_inf[c("n_cases", "n_total_cases", "complete_loo")]
+edge_summary <- subset(edge_inf$summary, node1 == "x2" & node2 == "x6")
+edge_details <- subset(edge_inf$details, node1 == "x2" & node2 == "x6")
+edge_summary[, c("max_abs_change", "most_influential_case", "n_max_ties")]
+subset(edge_details, change_type == "disappearance", select = case_id)
+```
+
+For the `x2`–`x6` edge, the summary identifies the case with the largest
+absolute change and the details list cases whose deletion makes the edge
+disappear. These questions can yield different case IDs. For example, with
+a full-sample weight of 0.20, a deletion that produces zero makes the edge
+disappear with an absolute change of 0.20. A deletion that produces −0.10
+reverses the sign with an absolute change of 0.30.
+
+Plot the sign proportions across edges or the signed weight changes for
+one edge. Both plots show how many cases were evaluated.
+
+```{r edge-influence-plots, eval = FALSE}
+edge_inclusion_plot(edge_inf)
+edge_influence_plot(edge_inf, "x2", "x6")
+```
+
+For complete LOO, use the default case selection when fitting the networks.
+
+```{r eval = FALSE}
+loo_all <- leave_one_out_analysis(empic, data,
+                                  direction = "both", default = "EBICglasso",
+                                  verbose = FALSE)
+edge_all <- calculate_edge_influence(loo_all)
+```
 
 ## Possible pitfalls
 
