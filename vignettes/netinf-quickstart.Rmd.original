@@ -174,25 +174,25 @@ step outputs.
 
 ### influence_plot
 
-```{r}
+```{r quickstart-influence-plot, fig.alt = "Empirical influence values by case, with the largest absolute values labeled"}
 influence_plot(empic, largest_x = 3)
 ```
 
 ### loo_plot
 
-```{r}
+```{r quickstart-loo-plot, fig.alt = "Network before and after removing the case with the most structural edge changes"}
 loo_plot(loo_res, n = 1)
 ```
 
 ### gcds_plot
 
-```{r}
+```{r quickstart-gcds-strength-plot, fig.alt = "Mean absolute change in node strength versus generalized Cook's distance by case"}
 gcds_plot(gcd_res, metrics = "Strength")
 ```
 
 ### gcds_md_plot
 
-```{r}
+```{r quickstart-gcds-md-strength-plot, fig.alt = "Mean absolute change in node strength versus Mahalanobis distance, with bubble size showing generalized Cook's distance"}
 gcds_md_plot(gcd_res, data = test_data, metric = "Strength")
 ```
 

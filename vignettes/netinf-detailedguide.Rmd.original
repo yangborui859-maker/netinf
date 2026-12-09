@@ -482,11 +482,11 @@ reverses the sign with an absolute change of 0.30.
 The following plots display the sign proportions across edges and the
 signed weight changes for a selected edge, respectively.
 
-```{r edge-inclusion-plot, fig.height = 8}
+```{r edge-inclusion-plot, fig.height = 8, fig.alt = "Proportions of positive, negative, and zero weights for each edge across leave-one-out networks"}
 edge_inclusion_plot(edge_inf)
 ```
 
-```{r edge-specific-influence-plot}
+```{r edge-specific-influence-plot, fig.alt = "Changes in the x2-x6 edge weight after individual case deletions, colored by change type"}
 edge_influence_plot(edge_inf, "x2", "x6")
 ```
 
@@ -691,12 +691,12 @@ and [`calculate_centrality_gCD()`][calculate_centrality_gCD]).
 - A named numeric vector, matrix, or data frame
 
 **Example** using the all-in-one object:
-```{r}
+```{r influence-from-diagnostic-plot, fig.alt = "Empirical influence across cases, with the three largest absolute values labeled"}
 influence_plot(diag, largest_x = 3)
 ```
 
 **Or** using the output of  `calculate_empirical_influence()` directly:
-```{r}
+```{r influence-plot, fig.alt = "Empirical influence across cases, with the three largest absolute values labeled"}
 influence_plot(empic, largest_x = 3)
 ```
 
@@ -711,7 +711,7 @@ It highlights topological changes with thick lines.
 - A `looAnalysis` or `looMultiAnalysis` object (from [leave_one_out_analysis()])
 
 **Example** plotting the top 1 influential case of the input by default:
-```{r}
+```{r loo-plot, fig.alt = "Full-sample and case-deleted networks with changes in edge structure highlighted"}
 loo_plot(loo_res, n = 1)
 ```
 
@@ -726,12 +726,12 @@ y-axis, with a separate panel per centrality measure.
   `"diff_vectors"` attribute)
 
 **Example** using the all-in-one object:
-```{r}
+```{r gcds-strength-from-diagnostic-plot, fig.alt = "Mean absolute strength change versus generalized Cook's distance for cases selected by the diagnostic"}
 gcds_plot(diag, metrics = "Strength")
 ```
 
 **Or** using the output of `calculate_centrality_gCD()` directly:
-```{r}
+```{r gcds-strength-plot, fig.alt = "Mean absolute strength change versus generalized Cook's distance for cases 100, 75, 50, and 25"}
 gcds_plot(gcd_res, metrics = "Strength")
 ```
 
@@ -750,12 +750,12 @@ change (y), with bubble size representing gCD.
 
 **Example** using the all-in-one object:
 
-```{r}
+```{r gcds-md-strength-from-diagnostic-plot, fig.alt = "Mean absolute strength change versus Mahalanobis distance for cases selected by the diagnostic, with point size showing generalized Cook's distance"}
 gcds_md_plot(diag, data = data, metric = "Strength")
 ```
 
 **Or** using the output of Step 4 directly:
 
-```{r}
+```{r gcds-md-strength-plot, fig.alt = "Mean absolute strength change versus Mahalanobis distance for cases 100, 75, 50, and 25, with point size showing generalized Cook's distance"}
 gcds_md_plot(gcd_res, data = data, metric = "Strength")
 ```
