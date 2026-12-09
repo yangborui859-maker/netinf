@@ -6,8 +6,14 @@
   : Bootstrap with Indices Extracted from Stored Data
 - [`calculate_centrality_gCD()`](https://yangborui859-maker.github.io/netinf/reference/calculate_centrality_gCD.md)
   : Calculate Generalized Cook's Distance for Centrality Measures
+- [`calculate_edge_influence()`](https://yangborui859-maker.github.io/netinf/reference/calculate_edge_influence.md)
+  : Edge-Level Case Influence Analysis
 - [`calculate_empirical_influence()`](https://yangborui859-maker.github.io/netinf/reference/calculate_empirical_influence.md)
   : Calculate Empirical Influence Values
+- [`edge_inclusion_plot()`](https://yangborui859-maker.github.io/netinf/reference/edge_inclusion_plot.md)
+  : Plot Edge Sign Proportions Across LOO Networks
+- [`edge_influence_plot()`](https://yangborui859-maker.github.io/netinf/reference/edge_influence_plot.md)
+  : Plot Case Influence for a Selected Edge
 - [`gcds_md_plot()`](https://yangborui859-maker.github.io/netinf/reference/gcds_md_plot.md)
   : Plot gCD Against Mahalanobis Distance and Mean Centrality Change
 - [`gcds_plot()`](https://yangborui859-maker.github.io/netinf/reference/gcds_plot.md)

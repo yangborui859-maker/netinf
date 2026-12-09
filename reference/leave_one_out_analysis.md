@@ -27,7 +27,9 @@ leave_one_out_analysis(
 
 - data:
 
-  Original data frame.
+  Original data frame or matrix. For data without column names, edge
+  changes are reported using the fitted network's node labels when
+  available.
 
 - remove_cases:
 
@@ -69,7 +71,9 @@ leave_one_out_analysis(
 ## Value
 
 If `remove_cases` has length \> 1, an object of class
-`"looMultiAnalysis"`. Otherwise, an object of class `"looAnalysis"`.
+`"looMultiAnalysis"`. Otherwise, an object of class `"looAnalysis"`. The
+single-case result includes `n_total_cases` (the original sample size)
+and `node_names` (the original data column names, if available).
 
 ## Details
 

@@ -19,7 +19,7 @@ This package contains the following three main parts:
 2.  **All-in-one function**:
     [`influence_diagnostic()`](https://yangborui859-maker.github.io/netinf/reference/influence_diagnostic.md)
     performs all of the above in one call
-3.  **Visualization**: three `plot` functions
+3.  **Visualization**: plots for case, edge, and centrality diagnostics
 
 ### Table of contents
 
@@ -27,6 +27,7 @@ This package contains the following three main parts:
 - [Step 1: bootnet_with_indices](#step-1)
 - [Step 2: calculate_empirical_influence](#step-2)
 - [Step 3: leave_one_out_analysis](#step-3)
+  - [Summarize influence by edge](#summarize-influence-by-edge)
 - [Step 4: calculate_centrality_gCD](#step-4)
 - [All-in-one: influence_diagnostic](#all-in-one)
 - [Visualization](#visualization)
@@ -381,18 +382,17 @@ full-sample network $`\hat{G}`$ on several dimensions:
 
 - **Global strength**: how much does the sum of absolute edge weights
   change?
-- **Edges disappeared**: present in $`\hat{G}`$, zero in
-  $`\hat{G}^{(-i)}`$?
-- **Edges appeared**: zero in $`\hat{G}`$, present in
-  $`\hat{G}^{(-i)}`$?
-- **Edges reversed sign**: which edge would be opposite direction?
+- **Disappearance** occurs when a nonzero weight becomes zero.
+- **Appearance** occurs when a zero weight becomes nonzero.
+- **Sign reversal** occurs when a positive weight becomes negative or a
+  negative weight becomes positive.
 
 #### Three selection methods
 
-The function needs to know **which cases to remove**. Supply one of
-three options: `remove_cases` (manual IDs), `threshold` (select by
-magnitude), or `top_n` (select the top N by magnitude). If **none** is
-supplied, the function defaults to **all cases**
+Choose cases with `remove_cases`, `threshold`, or `top_n`. Leave all
+three arguments unset with the default `direction = "both"` to evaluate
+every case individually. The table shows how the selection arguments
+work with that default.
 
 | Method | Argument | Behavior |
 |----|----|----|
@@ -406,19 +406,21 @@ ignored.
 
 #### Direction
 
-For `threshold` and `top_n`, the `direction` argument controls which
-tail of the influence distribution to select:
+The `direction` argument filters cases using their empirical influence
+scores from Step 2. It applies to `threshold`, `top_n`, and the default
+selection used when all three case selection arguments are unset.
 
-- `"both"`: use $`|\text{influence}|`$ (default)
-- `"positive"`: only cases that increase global strength
-- `"negative"`: only cases that decrease global strength
+- `"both"` uses absolute scores.
+- `"positive"` selects cases with positive scores.
+- `"negative"` selects cases with negative scores.
 
 #### Two output classes
 
-- **One case removed at a time** (`remove_cases` has length 1, or
-  `threshold` / `top_n` produce one candidate): returns `looAnalysis`
-- **Multiple cases removed simultaneously** (`remove_cases` has length
-  \> 1): returns `looMultiAnalysis`
+- **Separate single-case deletions** return `looAnalysis`. This includes
+  one manually selected case, any number of cases selected by
+  `threshold` or `top_n`, and the default run over all cases.
+- **One simultaneous deletion** of multiple cases with `remove_cases`
+  returns `looMultiAnalysis`.
 
 ### Basic usage
 
@@ -481,14 +483,14 @@ print(loo_res, detailed = TRUE)  # Set detailed = TRUE to print all results
 #>                    0               1
 #> 
 #> Top 3 cases ranked by Total Structural Changes:
-#>  case_id empirical_influence global_weight-strength_change global_weight-strength_change(%) n_edges_disappeared n_edges_appeared
-#>      100           10.554229                  0.7557114974                      20.91975478                   6                0
-#>       73            9.837622                  0.0973086900                       2.69371836                   1                0
-#>       23            8.166919                  0.0009796011                       0.02711751                   0                0
-#>  n_edges_reversed
-#>                 0
-#>                 0
-#>                 0
+#>  case_id empirical_influence global_weight-strength_change global_weight-strength_change(%) n_edges_disappeared
+#>      100           10.554229                  0.7557114974                      20.91975478                   6
+#>       73            9.837622                  0.0973086900                       2.69371836                   1
+#>       23            8.166919                  0.0009796011                       0.02711751                   0
+#>  n_edges_appeared n_edges_reversed
+#>                 0                0
+#>                 0                0
+#>                 0                0
 #> 
 #> 
 #> === Without Case 100: Structure Changes ===
@@ -568,9 +570,148 @@ Columns:
 - `n_edges_disappeared`, `n_edges_appeared`, `n_edges_reversed`: counts
   of structural changes
 
-### Interpreting the output
+### Summarize influence by edge
 
-*Coming soon.After running*
+[`calculate_edge_influence()`](https://yangborui859-maker.github.io/netinf/reference/calculate_edge_influence.md)
+reuses the fitted networks from a `looAnalysis` object. It includes all
+$`p(p-1)/2`$ possible undirected edges among $`p`$ nodes, including
+edges whose estimated weights are zero in every fit. The `summary` table
+has one row per edge. The `details` table has one row per edge and
+evaluated deletion, with the original case ID, both weights, and their
+signed difference (full-sample weight minus case-deleted weight).
+
+`inclusion_prop` is the fraction of evaluated LOO fits with a nonzero
+weight. `positive_prop`, `negative_prop`, and `zero_prop` are the
+fractions with a weight greater than, less than, or exactly equal to
+zero. These proportions use the unrounded edge weights. The positive and
+negative proportions add up to inclusion, and all three sign proportions
+add up to one. The summary also counts disappearances, appearances, and
+sign reversals relative to the full-sample weight.
+
+Complete LOO fits a network after removing each original case
+individually. Selected-case LOO runs separate deletions for a subset of
+cases. `n_cases` gives the number of evaluated deletions,
+`n_total_cases` gives the original sample size, and `complete_loo`
+indicates full coverage. The denominator for the proportions is
+`n_cases` in both designs. In complete LOO it equals `n_total_cases`.
+The proportions describe sensitivity to deletion in the observed sample.
+
+In this example, we perform separate single-case deletions for all
+cases.
+
+The resulting LOO networks are passed to
+[`calculate_edge_influence()`](https://yangborui859-maker.github.io/netinf/reference/calculate_edge_influence.md).
+
+``` r
+
+edge_inf <- calculate_edge_influence(loo_all)
+
+edge_inf[c("n_cases", "n_total_cases", "complete_loo")]
+#> $n_cases
+#> [1] 100
+#> 
+#> $n_total_cases
+#> [1] 100
+#> 
+#> $complete_loo
+#> [1] TRUE
+
+head(edge_inf$summary)
+#>   node1 node2 full_weight inclusion_prop positive_prop negative_prop zero_prop mean_loo_weight sd_loo_weight
+#> 1    x1    x2   0.1009283              1             1             0         0       0.1005324   0.009827643
+#> 2    x1    x3   0.3130854              1             1             0         0       0.3119608   0.009063805
+#> 3    x2    x3   0.1510411              1             1             0         0       0.1497677   0.011981002
+#> 4    x1    x4   0.1550615              1             1             0         0       0.1545819   0.009165411
+#> 5    x2    x4   0.0000000              0             0             0         1       0.0000000   0.000000000
+#> 6    x3    x4   0.0000000              0             0             0         1       0.0000000   0.000000000
+#>   min_loo_weight max_loo_weight max_abs_change most_influential_case n_max_ties n_disappeared n_appeared n_reversed
+#> 1     0.06323096      0.1412527     0.04032434                    81          1             0          0          0
+#> 2     0.26073503      0.3377283     0.05235038                   100          1             0          0          0
+#> 3     0.08821898      0.1800275     0.06282212                   100          1             0          0          0
+#> 4     0.11989945      0.1952236     0.04016209                    29          1             0          0          0
+#> 5     0.00000000      0.0000000     0.00000000                    NA          0             0          0          0
+#> 6     0.00000000      0.0000000     0.00000000                    NA          0             0          0          0
+```
+
+Researchers can also examine a specific edge of substantive interest.
+For example, consider the edge between `x2` and `x6`.
+
+``` r
+
+edge_summary <- subset(
+  edge_inf$summary,
+  node1 == "x2" & node2 == "x6"
+)
+
+edge_details <- subset(
+  edge_inf$details,
+  node1 == "x2" & node2 == "x6"
+)
+
+edge_summary
+#>    node1 node2 full_weight inclusion_prop positive_prop negative_prop zero_prop mean_loo_weight sd_loo_weight
+#> 12    x2    x6  0.03809212           0.97          0.97             0      0.03      0.03724718   0.009665505
+#>    min_loo_weight max_loo_weight max_abs_change most_influential_case n_max_ties n_disappeared n_appeared n_reversed
+#> 12              0     0.06388358     0.03809212                    48          3             3          0          0
+
+subset(
+  edge_details,
+  change_type == "disappearance",
+  select = case_id
+)
+#>      case_id
+#> 12       100
+#> 1812      61
+#> 3576      48
+```
+
+For the `x2`–`x6` edge, the summary identifies the case with the largest
+absolute change and the details list cases whose deletion makes the edge
+disappear. These questions can yield different case IDs. For example,
+with a full-sample weight of 0.20, a deletion that produces zero makes
+the edge disappear with an absolute change of 0.20. A deletion that
+produces −0.10 reverses the sign with an absolute change of 0.30.
+
+#### Visualizing edge-level influence
+
+The following plots display the sign proportions across edges and the
+signed weight changes for a selected edge, respectively.
+
+``` r
+
+edge_inclusion_plot(edge_inf)
+```
+
+![plot of chunk edge-inclusion-plot](figure/edge-inclusion-plot-1.png)
+
+plot of chunk edge-inclusion-plot
+
+``` r
+
+edge_influence_plot(edge_inf, "x2", "x6")
+```
+
+![plot of chunk
+edge-specific-influence-plot](figure/edge-specific-influence-plot-1.png)
+
+plot of chunk edge-specific-influence-plot
+
+#### Selected-case LOO
+
+Alternatively, researchers may focus on a subset of candidate
+influential cases. For example, the three selected deletions in
+`loo_res` can be reused by setting `require_complete = FALSE`.
+
+``` r
+
+edge_selected <- calculate_edge_influence(
+  loo_res,
+  require_complete = FALSE
+)
+```
+
+In this case, the function issues a warning about incomplete coverage,
+and all proportions are calculated using only the evaluated cases.
 
 ### Possible pitfalls
 
@@ -814,11 +955,9 @@ shows the empirical influence value of each case.
 ``` r
 
 influence_plot(diag, largest_x = 3)
+#> Error in `influence_plot()`:
+#> ! 'object' invalid. Neither a matrix nor a vector.
 ```
-
-![plot of chunk unnamed-chunk-18](figure/unnamed-chunk-18-1.png)
-
-plot of chunk unnamed-chunk-18
 
 **Or** using the output of
 [`calculate_empirical_influence()`](https://yangborui859-maker.github.io/netinf/reference/calculate_empirical_influence.md)
@@ -872,11 +1011,9 @@ separate panel per centrality measure.
 ``` r
 
 gcds_plot(diag, metrics = "Strength")
+#> Error in `gcds_plot()`:
+#> ! diag must be an influenceDiagnostic object or a data frame with diff_vectors attribute.
 ```
-
-![plot of chunk unnamed-chunk-21](figure/unnamed-chunk-21-1.png)
-
-plot of chunk unnamed-chunk-21
 
 **Or** using the output of
 [`calculate_centrality_gCD()`](https://yangborui859-maker.github.io/netinf/reference/calculate_centrality_gCD.md)
@@ -910,11 +1047,9 @@ bubble size representing gCD.
 ``` r
 
 gcds_md_plot(diag, data = data, metric = "Strength")
+#> Error in `gcds_md_plot()`:
+#> ! diag must be an influenceDiagnostic object or a data frame with diff_vectors attribute.
 ```
-
-![plot of chunk unnamed-chunk-23](figure/unnamed-chunk-23-1.png)
-
-plot of chunk unnamed-chunk-23
 
 **Or** using the output of Step 4 directly:
 

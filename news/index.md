@@ -1,5 +1,17 @@
 # Changelog
 
+## netinf (development version)
+
+- Added
+  [`calculate_edge_influence()`](https://yangborui859-maker.github.io/netinf/reference/calculate_edge_influence.md)
+  to summarize edge inclusion, sign, weight changes, and case-specific
+  structural changes from existing leave-one-out networks.
+- Added
+  [`edge_inclusion_plot()`](https://yangborui859-maker.github.io/netinf/reference/edge_inclusion_plot.md)
+  and
+  [`edge_influence_plot()`](https://yangborui859-maker.github.io/netinf/reference/edge_influence_plot.md)
+  to display edge sign proportions and case-specific weight changes.
+
 ## netinf 0.1.4
 
 - Revised the package description.

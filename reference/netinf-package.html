@@ -36,7 +36,7 @@ to perform case influence diagnostics, avoiding a separate bootstrap step."></he
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>netinf: Diagnostic Influential cases for Network Analysis</h1>
-      <small class="dont-index">Source: <a href="https://github.com/yangborui859-maker/netinf/blob/main/R/netinf-package.R" class="external-link"><code>R/netinf-package.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/yangborui859-maker/netinf/blob/dev/R/netinf-package.R" class="external-link"><code>R/netinf-package.R</code></a></small>
       <div class="d-none name"><code>netinf-package.Rd</code></div>
     </div>
 
@@ -60,6 +60,8 @@ from the data and re-estimating the network, one or several at a time.</p></li>
 generalized Cook's distance.</p></li>
 </ul><p>All four steps can be run manually, or through a single all-in-one
 function, <code><a href="influence_diagnostic.html">influence_diagnostic()</a></code>.</p>
+<p><code><a href="calculate_edge_influence.html">calculate_edge_influence()</a></code> summarizes edge inclusion, signs, weight
+changes, and structural changes across fitted single-case deletion networks.</p>
     </div>
     <div class="section level2">
     <h2 id="getting-started">Getting started<a class="anchor" aria-label="anchor" href="#getting-started"></a></h2>
@@ -70,6 +72,9 @@ function, <code><a href="influence_diagnostic.html">influence_diagnostic()</a></
 <li><p>Validate candidates with <code><a href="leave_one_out_analysis.html">leave_one_out_analysis()</a></code></p></li>
 <li><p>Diagnose centrality changes with <code><a href="calculate_centrality_gCD.html">calculate_centrality_gCD()</a></code></p></li>
 </ol><p>Or run all four steps in one call with <code><a href="influence_diagnostic.html">influence_diagnostic()</a></code>.</p>
+<p>For edge-level diagnostics, pass the single-case leave-one-out result from
+<code><a href="leave_one_out_analysis.html">leave_one_out_analysis()</a></code> or an <code>influenceDiagnostic</code> object containing
+such a result to <code><a href="calculate_edge_influence.html">calculate_edge_influence()</a></code>.</p>
 <p>See <code><a href="../articles/netinf-quickstart.html">vignette("netinf-quickstart", package = "netinf")</a></code> for a quick start,
 or <code><a href="../articles/netinf-detailedguide.html">vignette("netinf-detailedguide", package = "netinf")</a></code>for a full walkthrough.</p>
     </div>
@@ -79,6 +84,8 @@ or <code><a href="../articles/netinf-detailedguide.html">vignette("netinf-detail
 
 <ul><li><p><code><a href="influence_plot.html">influence_plot()</a></code> — plot of empirical influence values</p></li>
 <li><p><code><a href="plot.looAnalysis.html">loo_plot()</a></code> — plot of leave one out analysis</p></li>
+<li><p><code><a href="edge_inclusion_plot.html">edge_inclusion_plot()</a></code> displays edge sign proportions across deletion fits.</p></li>
+<li><p><code><a href="edge_influence_plot.html">edge_influence_plot()</a></code> displays case-specific weight changes for one edge.</p></li>
 <li><p><code><a href="gcds_plot.html">gcds_plot()</a></code> — gCD vs centrality change</p></li>
 <li><p><code><a href="gcds_md_plot.html">gcds_md_plot()</a></code> — bubble plot with Mahalanobis distance</p></li>
 </ul></div>

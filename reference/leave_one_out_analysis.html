@@ -32,7 +32,7 @@ influential cases identified by empirical influence values."></head><body>
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Leave-One-Out Analysis for Influential Cases</h1>
-      <small class="dont-index">Source: <a href="https://github.com/yangborui859-maker/netinf/blob/main/R/leave_one_out_analysis.R" class="external-link"><code>R/leave_one_out_analysis.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/yangborui859-maker/netinf/blob/dev/R/leave_one_out_analysis.R" class="external-link"><code>R/leave_one_out_analysis.R</code></a></small>
       <div class="d-none name"><code>leave_one_out_analysis.Rd</code></div>
     </div>
 
@@ -65,7 +65,9 @@ influential cases identified by empirical influence values.</p>
 
 
 <dt id="arg-data">data<a class="anchor" aria-label="anchor" href="#arg-data"></a></dt>
-<dd><p>Original data frame.</p></dd>
+<dd><p>Original data frame or matrix. For data without column names,
+edge changes are reported using the fitted network's node labels when
+available.</p></dd>
 
 
 <dt id="arg-remove-cases">remove_cases<a class="anchor" aria-label="anchor" href="#arg-remove-cases"></a></dt>
@@ -108,7 +110,9 @@ The <code>default</code> argument is required, e.g. <code>default = "EBICglasso"
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>If <code>remove_cases</code> has length &gt; 1, an object of class
-<code>"looMultiAnalysis"</code>. Otherwise, an object of class <code>"looAnalysis"</code>.</p>
+<code>"looMultiAnalysis"</code>. Otherwise, an object of class <code>"looAnalysis"</code>.
+The single-case result includes <code>n_total_cases</code> (the original sample
+size) and <code>node_names</code> (the original data column names, if available).</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>

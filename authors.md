@@ -10,7 +10,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/yangborui859-maker/netinf/blob/main/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/yangborui859-maker/netinf/blob/dev/DESCRIPTION)
 
 Yang B, Cheung S (2026). *netinf: Diagnostics for Influential Cases in
 Network Analysis*. R package version 0.1.4,

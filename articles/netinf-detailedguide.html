@@ -53,7 +53,7 @@
       <h1>netinf-detailedguide</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/yangborui859-maker/netinf/blob/main/vignettes/netinf-detailedguide.Rmd" class="external-link"><code>vignettes/netinf-detailedguide.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/yangborui859-maker/netinf/blob/dev/vignettes/netinf-detailedguide.Rmd" class="external-link"><code>vignettes/netinf-detailedguide.Rmd</code></a></small>
       <div class="d-none name"><code>netinf-detailedguide.Rmd</code></div>
     </div>
 
@@ -80,8 +80,8 @@ validation → computing centrality gCD</li>
 <code><a href="../reference/influence_diagnostic.html">influence_diagnostic()</a></code> performs all of the above in one
 call</li>
 <li>
-<strong>Visualization</strong>: three <code>plot</code>
-functions</li>
+<strong>Visualization</strong>: plots for case, edge, and centrality
+diagnostics</li>
 </ol>
 <div class="section level3">
 <h3 id="table-of-contents">Table of contents<a class="anchor" aria-label="anchor" href="#table-of-contents"></a>
@@ -90,7 +90,13 @@ functions</li>
 <li><a href="#overview">Overview</a></li>
 <li><a href="#step-1">Step 1: bootnet_with_indices</a></li>
 <li><a href="#step-2">Step 2: calculate_empirical_influence</a></li>
-<li><a href="#step-3">Step 3: leave_one_out_analysis</a></li>
+<li>
+<a href="#step-3">Step 3: leave_one_out_analysis</a>
+<ul>
+<li><a href="#summarize-influence-by-edge">Summarize influence by
+edge</a></li>
+</ul>
+</li>
 <li><a href="#step-4">Step 4: calculate_centrality_gCD</a></li>
 <li><a href="#all-in-one">All-in-one: influence_diagnostic</a></li>
 <li>
@@ -521,28 +527,23 @@ on several dimensions:</p>
 <strong>Global strength</strong>: how much does the sum of absolute
 edge weights change?</li>
 <li>
-<strong>Edges disappeared</strong>: present in
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>G</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat{G}</annotation></semantics></math>,
-zero in
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mover><mi>G</mi><mo accent="true">̂</mo></mover><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">\hat{G}^{(-i)}</annotation></semantics></math>?</li>
+<strong>Disappearance</strong> occurs when a nonzero weight becomes
+zero.</li>
 <li>
-<strong>Edges appeared</strong>: zero in
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>G</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat{G}</annotation></semantics></math>,
-present in
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mover><mi>G</mi><mo accent="true">̂</mo></mover><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">\hat{G}^{(-i)}</annotation></semantics></math>?</li>
+<strong>Appearance</strong> occurs when a zero weight becomes
+nonzero.</li>
 <li>
-<strong>Edges reversed sign</strong>: which edge would be opposite
-direction?</li>
+<strong>Sign reversal</strong> occurs when a positive weight becomes
+negative or a negative weight becomes positive.</li>
 </ul>
 </div>
 <div class="section level4">
 <h4 id="three-selection-methods">Three selection methods<a class="anchor" aria-label="anchor" href="#three-selection-methods"></a>
 </h4>
-<p>The function needs to know <strong>which cases to remove</strong>.
-Supply one of three options: <code>remove_cases</code> (manual IDs),
-<code>threshold</code> (select by magnitude), or <code>top_n</code>
-(select the top N by magnitude). If <strong>none</strong> is supplied,
-the function defaults to <strong>all cases</strong></p>
+<p>Choose cases with <code>remove_cases</code>, <code>threshold</code>,
+or <code>top_n</code>. Leave all three arguments unset with the default
+<code>direction = "both"</code> to evaluate every case individually. The
+table shows how the selection arguments work with that default.</p>
 <table class="table">
 <colgroup>
 <col width="33%">
@@ -586,20 +587,17 @@ ignored.</p>
 <div class="section level4">
 <h4 id="direction">Direction<a class="anchor" aria-label="anchor" href="#direction"></a>
 </h4>
-<p>For <code>threshold</code> and <code>top_n</code>, the
-<code>direction</code> argument controls which tail of the influence
-distribution to select:</p>
+<p>The <code>direction</code> argument filters cases using their
+empirical influence scores from Step 2. It applies to
+<code>threshold</code>, <code>top_n</code>, and the default selection
+used when all three case selection arguments are unset.</p>
 <ul>
 <li>
-<code>"both"</code>: use
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mtext mathvariant="normal">influence</mtext><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|\text{influence}|</annotation></semantics></math>
-(default)</li>
+<code>"both"</code> uses absolute scores.</li>
 <li>
-<code>"positive"</code>: only cases that increase global
-strength</li>
+<code>"positive"</code> selects cases with positive scores.</li>
 <li>
-<code>"negative"</code>: only cases that decrease global
-strength</li>
+<code>"negative"</code> selects cases with negative scores.</li>
 </ul>
 </div>
 <div class="section level4">
@@ -607,16 +605,13 @@ strength</li>
 </h4>
 <ul>
 <li>
-<strong>One case removed at a time</strong>
-(<code>remove_cases</code> has length 1, or <code>threshold</code> /
-<code>top_n</code> produce one candidate): returns
-<code>looAnalysis</code>
-</li>
+<strong>Separate single-case deletions</strong> return
+<code>looAnalysis</code>. This includes one manually selected case, any
+number of cases selected by <code>threshold</code> or
+<code>top_n</code>, and the default run over all cases.</li>
 <li>
-<strong>Multiple cases removed simultaneously</strong>
-(<code>remove_cases</code> has length &gt; 1): returns
-<code>looMultiAnalysis</code>
-</li>
+<strong>One simultaneous deletion</strong> of multiple cases with
+<code>remove_cases</code> returns <code>looMultiAnalysis</code>.</li>
 </ul>
 </div>
 </div>
@@ -682,14 +677,14 @@ specified, only leave-multiple-out now)<a class="anchor" aria-label="anchor" hre
 <span><span class="co">#&gt;                    0               1</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Top 3 cases ranked by Total Structural Changes:</span></span>
-<span><span class="co">#&gt;  case_id empirical_influence global_weight-strength_change global_weight-strength_change(%) n_edges_disappeared n_edges_appeared</span></span>
-<span><span class="co">#&gt;      100           10.554229                  0.7557114974                      20.91975478                   6                0</span></span>
-<span><span class="co">#&gt;       73            9.837622                  0.0973086900                       2.69371836                   1                0</span></span>
-<span><span class="co">#&gt;       23            8.166919                  0.0009796011                       0.02711751                   0                0</span></span>
-<span><span class="co">#&gt;  n_edges_reversed</span></span>
-<span><span class="co">#&gt;                 0</span></span>
-<span><span class="co">#&gt;                 0</span></span>
-<span><span class="co">#&gt;                 0</span></span>
+<span><span class="co">#&gt;  case_id empirical_influence global_weight-strength_change global_weight-strength_change(%) n_edges_disappeared</span></span>
+<span><span class="co">#&gt;      100           10.554229                  0.7557114974                      20.91975478                   6</span></span>
+<span><span class="co">#&gt;       73            9.837622                  0.0973086900                       2.69371836                   1</span></span>
+<span><span class="co">#&gt;       23            8.166919                  0.0009796011                       0.02711751                   0</span></span>
+<span><span class="co">#&gt;  n_edges_appeared n_edges_reversed</span></span>
+<span><span class="co">#&gt;                 0                0</span></span>
+<span><span class="co">#&gt;                 0                0</span></span>
+<span><span class="co">#&gt;                 0                0</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === Without Case 100: Structure Changes ===</span></span>
@@ -776,9 +771,134 @@ percentage</li>
 </div>
 </div>
 <div class="section level3">
-<h3 id="interpreting-the-output-1">Interpreting the output<a class="anchor" aria-label="anchor" href="#interpreting-the-output-1"></a>
+<h3 id="summarize-influence-by-edge">Summarize influence by edge<a class="anchor" aria-label="anchor" href="#summarize-influence-by-edge"></a>
 </h3>
-<p><em>Coming soon.After running</em></p>
+<p><code><a href="../reference/calculate_edge_influence.html">calculate_edge_influence()</a></code> reuses the fitted networks
+from a <code>looAnalysis</code> object. It includes all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">p(p-1)/2</annotation></semantics></math>
+possible undirected edges among
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+nodes, including edges whose estimated weights are zero in every fit.
+The <code>summary</code> table has one row per edge. The
+<code>details</code> table has one row per edge and evaluated deletion,
+with the original case ID, both weights, and their signed difference
+(full-sample weight minus case-deleted weight).</p>
+<p><code>inclusion_prop</code> is the fraction of evaluated LOO fits
+with a nonzero weight. <code>positive_prop</code>,
+<code>negative_prop</code>, and <code>zero_prop</code> are the fractions
+with a weight greater than, less than, or exactly equal to zero. These
+proportions use the unrounded edge weights. The positive and negative
+proportions add up to inclusion, and all three sign proportions add up
+to one. The summary also counts disappearances, appearances, and sign
+reversals relative to the full-sample weight.</p>
+<p>Complete LOO fits a network after removing each original case
+individually. Selected-case LOO runs separate deletions for a subset of
+cases. <code>n_cases</code> gives the number of evaluated deletions,
+<code>n_total_cases</code> gives the original sample size, and
+<code>complete_loo</code> indicates full coverage. The denominator for
+the proportions is <code>n_cases</code> in both designs. In complete LOO
+it equals <code>n_total_cases</code>. The proportions describe
+sensitivity to deletion in the observed sample.</p>
+<p>In this example, we perform separate single-case deletions for all
+cases.</p>
+<p>The resulting LOO networks are passed to
+<code><a href="../reference/calculate_edge_influence.html">calculate_edge_influence()</a></code>.</p>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">edge_inf</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/calculate_edge_influence.html">calculate_edge_influence</a></span><span class="op">(</span><span class="va">loo_all</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">edge_inf</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"n_cases"</span>, <span class="st">"n_total_cases"</span>, <span class="st">"complete_loo"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="co">#&gt; $n_cases</span></span>
+<span><span class="co">#&gt; [1] 100</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; $n_total_cases</span></span>
+<span><span class="co">#&gt; [1] 100</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; $complete_loo</span></span>
+<span><span class="co">#&gt; [1] TRUE</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">edge_inf</span><span class="op">$</span><span class="va">summary</span><span class="op">)</span></span>
+<span><span class="co">#&gt;   node1 node2 full_weight inclusion_prop positive_prop negative_prop zero_prop mean_loo_weight sd_loo_weight</span></span>
+<span><span class="co">#&gt; 1    x1    x2   0.1009283              1             1             0         0       0.1005324   0.009827643</span></span>
+<span><span class="co">#&gt; 2    x1    x3   0.3130854              1             1             0         0       0.3119608   0.009063805</span></span>
+<span><span class="co">#&gt; 3    x2    x3   0.1510411              1             1             0         0       0.1497677   0.011981002</span></span>
+<span><span class="co">#&gt; 4    x1    x4   0.1550615              1             1             0         0       0.1545819   0.009165411</span></span>
+<span><span class="co">#&gt; 5    x2    x4   0.0000000              0             0             0         1       0.0000000   0.000000000</span></span>
+<span><span class="co">#&gt; 6    x3    x4   0.0000000              0             0             0         1       0.0000000   0.000000000</span></span>
+<span><span class="co">#&gt;   min_loo_weight max_loo_weight max_abs_change most_influential_case n_max_ties n_disappeared n_appeared n_reversed</span></span>
+<span><span class="co">#&gt; 1     0.06323096      0.1412527     0.04032434                    81          1             0          0          0</span></span>
+<span><span class="co">#&gt; 2     0.26073503      0.3377283     0.05235038                   100          1             0          0          0</span></span>
+<span><span class="co">#&gt; 3     0.08821898      0.1800275     0.06282212                   100          1             0          0          0</span></span>
+<span><span class="co">#&gt; 4     0.11989945      0.1952236     0.04016209                    29          1             0          0          0</span></span>
+<span><span class="co">#&gt; 5     0.00000000      0.0000000     0.00000000                    NA          0             0          0          0</span></span>
+<span><span class="co">#&gt; 6     0.00000000      0.0000000     0.00000000                    NA          0             0          0          0</span></span></code></pre></div>
+<p>Researchers can also examine a specific edge of substantive interest.
+For example, consider the edge between <code>x2</code> and
+<code>x6</code>.</p>
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">edge_summary</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span></span>
+<span>  <span class="va">edge_inf</span><span class="op">$</span><span class="va">summary</span>,</span>
+<span>  <span class="va">node1</span> <span class="op">==</span> <span class="st">"x2"</span> <span class="op">&amp;</span> <span class="va">node2</span> <span class="op">==</span> <span class="st">"x6"</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">edge_details</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span></span>
+<span>  <span class="va">edge_inf</span><span class="op">$</span><span class="va">details</span>,</span>
+<span>  <span class="va">node1</span> <span class="op">==</span> <span class="st">"x2"</span> <span class="op">&amp;</span> <span class="va">node2</span> <span class="op">==</span> <span class="st">"x6"</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">edge_summary</span></span>
+<span><span class="co">#&gt;    node1 node2 full_weight inclusion_prop positive_prop negative_prop zero_prop mean_loo_weight sd_loo_weight</span></span>
+<span><span class="co">#&gt; 12    x2    x6  0.03809212           0.97          0.97             0      0.03      0.03724718   0.009665505</span></span>
+<span><span class="co">#&gt;    min_loo_weight max_loo_weight max_abs_change most_influential_case n_max_ties n_disappeared n_appeared n_reversed</span></span>
+<span><span class="co">#&gt; 12              0     0.06388358     0.03809212                    48          3             3          0          0</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span></span>
+<span>  <span class="va">edge_details</span>,</span>
+<span>  <span class="va">change_type</span> <span class="op">==</span> <span class="st">"disappearance"</span>,</span>
+<span>  select <span class="op">=</span> <span class="va">case_id</span></span>
+<span><span class="op">)</span></span>
+<span><span class="co">#&gt;      case_id</span></span>
+<span><span class="co">#&gt; 12       100</span></span>
+<span><span class="co">#&gt; 1812      61</span></span>
+<span><span class="co">#&gt; 3576      48</span></span></code></pre></div>
+<p>For the <code>x2</code>–<code>x6</code> edge, the summary identifies
+the case with the largest absolute change and the details list cases
+whose deletion makes the edge disappear. These questions can yield
+different case IDs. For example, with a full-sample weight of 0.20, a
+deletion that produces zero makes the edge disappear with an absolute
+change of 0.20. A deletion that produces −0.10 reverses the sign with an
+absolute change of 0.30.</p>
+<div class="section level4">
+<h4 id="visualizing-edge-level-influence">Visualizing edge-level influence<a class="anchor" aria-label="anchor" href="#visualizing-edge-level-influence"></a>
+</h4>
+<p>The following plots display the sign proportions across edges and the
+signed weight changes for a selected edge, respectively.</p>
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/edge_inclusion_plot.html">edge_inclusion_plot</a></span><span class="op">(</span><span class="va">edge_inf</span><span class="op">)</span></span></code></pre></div>
+<div class="float">
+<img src="figure/edge-inclusion-plot-1.png" alt="plot of chunk edge-inclusion-plot"><div class="figcaption">plot of chunk edge-inclusion-plot</div>
+</div>
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/edge_influence_plot.html">edge_influence_plot</a></span><span class="op">(</span><span class="va">edge_inf</span>, <span class="st">"x2"</span>, <span class="st">"x6"</span><span class="op">)</span></span></code></pre></div>
+<div class="float">
+<img src="figure/edge-specific-influence-plot-1.png" alt="plot of chunk edge-specific-influence-plot"><div class="figcaption">plot of chunk edge-specific-influence-plot</div>
+</div>
+</div>
+<div class="section level4">
+<h4 id="selected-case-loo">Selected-case LOO<a class="anchor" aria-label="anchor" href="#selected-case-loo"></a>
+</h4>
+<p>Alternatively, researchers may focus on a subset of candidate
+influential cases. For example, the three selected deletions in
+<code>loo_res</code> can be reused by setting
+<code>require_complete = FALSE</code>.</p>
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">edge_selected</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/calculate_edge_influence.html">calculate_edge_influence</a></span><span class="op">(</span></span>
+<span>  <span class="va">loo_res</span>,</span>
+<span>  require_complete <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p>In this case, the function issues a warning about incomplete
+coverage, and all proportions are calculated using only the evaluated
+cases.</p>
+</div>
 </div>
 <div class="section level3">
 <h3 id="possible-pitfalls">Possible pitfalls<a class="anchor" aria-label="anchor" href="#possible-pitfalls"></a>
@@ -791,7 +911,7 @@ percentage</li>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mi>i</mi></msub><mo>&lt;</mo><mi>−</mi><mn>0.5</mn></mrow><annotation encoding="application/x-tex">\beta_i &lt; -0.5</annotation></semantics></math>),
 use <code>direction = "negative"</code> and a <strong>positive</strong>
 threshold:</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># A correct demo: threshold is positive, direction controls the tail</span></span>
 <span><span class="fu"><a href="../reference/leave_one_out_analysis.html">leave_one_out_analysis</a></span><span class="op">(</span><span class="va">empic</span>, <span class="va">data</span>,</span>
 <span>                       threshold <span class="op">=</span> <span class="fl">0.5</span>,</span>
@@ -891,7 +1011,7 @@ Moore-Penrose pseudo-inverse was used.</code></pre>
 <div class="section level3">
 <h3 id="basic-usage-3">Basic usage<a class="anchor" aria-label="anchor" href="#basic-usage-3"></a>
 </h3>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">gcd_res</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/calculate_centrality_gCD.html">calculate_centrality_gCD</a></span><span class="op">(</span></span>
 <span>  data        <span class="op">=</span> <span class="va">data</span>,</span>
 <span>  boot_result <span class="op">=</span> <span class="va">boot_res</span>,</span>
@@ -906,7 +1026,7 @@ Moore-Penrose pseudo-inverse was used.</code></pre>
 </h3>
 <p>The result is a <strong>data frame</strong> with one row per case ×
 metric:</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">gcd_res</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === Centrality generalized Cook's Distance (gCD) ===</span></span>
@@ -954,7 +1074,7 @@ metric:</p>
 </ul>
 </div>
 <div class="section level3">
-<h3 id="interpreting-the-output-2">Interpreting the output<a class="anchor" aria-label="anchor" href="#interpreting-the-output-2"></a>
+<h3 id="interpreting-the-output-1">Interpreting the output<a class="anchor" aria-label="anchor" href="#interpreting-the-output-1"></a>
 </h3>
 <p>A <strong>large gCD</strong> means the case substantially shifts the
 centrality vector. The value has no upper bound, so interpretation is
@@ -1015,7 +1135,7 @@ depends on the input: if you pass raw data, the function runs four steps
 for you; if you pass an <code>bootnetWithIndices</code> object, the
 function skips the first step and reuses your existing bootstrap result.
 Which input to use depends on your workflow.</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">diag</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/influence_diagnostic.html">influence_diagnostic</a></span><span class="op">(</span></span>
 <span>  data               <span class="op">=</span> <span class="va">data</span>,</span>
 <span>  nBoots             <span class="op">=</span> <span class="fl">5000</span>,</span>
@@ -1048,14 +1168,13 @@ each case.</p>
 <li>A named numeric vector, matrix, or data frame</li>
 </ul>
 <p><strong>Example</strong> using the all-in-one object:</p>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/influence_plot.html">influence_plot</a></span><span class="op">(</span><span class="va">diag</span>, largest_x <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
-<div class="float">
-<img src="figure/unnamed-chunk-18-1.png" alt="plot of chunk unnamed-chunk-18"><div class="figcaption">plot of chunk unnamed-chunk-18</div>
-</div>
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/influence_plot.html">influence_plot</a></span><span class="op">(</span><span class="va">diag</span>, largest_x <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Error in `influence_plot()`:</span></span>
+<span><span class="co">#&gt; ! 'object' invalid. Neither a matrix nor a vector.</span></span></code></pre></div>
 <p><strong>Or</strong> using the output of
 <code><a href="../reference/calculate_empirical_influence.html">calculate_empirical_influence()</a></code> directly:</p>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/influence_plot.html">influence_plot</a></span><span class="op">(</span><span class="va">empic</span>, largest_x <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <div class="float">
 <img src="figure/unnamed-chunk-19-1.png" alt="plot of chunk unnamed-chunk-19"><div class="figcaption">plot of chunk unnamed-chunk-19</div>
@@ -1075,7 +1194,7 @@ topological changes with thick lines.</p>
 </ul>
 <p><strong>Example</strong> plotting the top 1 influential case of the
 input by default:</p>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/plot.looAnalysis.html">loo_plot</a></span><span class="op">(</span><span class="va">loo_res</span>, n <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
 <div class="float">
 <img src="figure/unnamed-chunk-20-1.png" alt="plot of chunk unnamed-chunk-20"><div class="figcaption">plot of chunk unnamed-chunk-20</div>
@@ -1091,14 +1210,13 @@ change on the y-axis, with a separate panel per centrality measure.</p>
 - A data frame returned by [calculate_centrality_gCD()] (with a
 <code>"diff_vectors"</code> attribute)</p>
 <p><strong>Example</strong> using the all-in-one object:</p>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/gcds_plot.html">gcds_plot</a></span><span class="op">(</span><span class="va">diag</span>, metrics <span class="op">=</span> <span class="st">"Strength"</span><span class="op">)</span></span></code></pre></div>
-<div class="float">
-<img src="figure/unnamed-chunk-21-1.png" alt="plot of chunk unnamed-chunk-21"><div class="figcaption">plot of chunk unnamed-chunk-21</div>
-</div>
+<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/gcds_plot.html">gcds_plot</a></span><span class="op">(</span><span class="va">diag</span>, metrics <span class="op">=</span> <span class="st">"Strength"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Error in `gcds_plot()`:</span></span>
+<span><span class="co">#&gt; ! diag must be an influenceDiagnostic object or a data frame with diff_vectors attribute.</span></span></code></pre></div>
 <p><strong>Or</strong> using the output of
 <code><a href="../reference/calculate_centrality_gCD.html">calculate_centrality_gCD()</a></code> directly:</p>
-<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/gcds_plot.html">gcds_plot</a></span><span class="op">(</span><span class="va">gcd_res</span>, metrics <span class="op">=</span> <span class="st">"Strength"</span><span class="op">)</span></span></code></pre></div>
 <div class="float">
 <img src="figure/unnamed-chunk-22-1.png" alt="plot of chunk unnamed-chunk-22"><div class="figcaption">plot of chunk unnamed-chunk-22</div>
@@ -1119,13 +1237,12 @@ centrality change (y), with bubble size representing gCD.</p>
 <li>Plus the original <code>data</code> argument</li>
 </ul>
 <p><strong>Example</strong> using the all-in-one object:</p>
-<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/gcds_md_plot.html">gcds_md_plot</a></span><span class="op">(</span><span class="va">diag</span>, data <span class="op">=</span> <span class="va">data</span>, metric <span class="op">=</span> <span class="st">"Strength"</span><span class="op">)</span></span></code></pre></div>
-<div class="float">
-<img src="figure/unnamed-chunk-23-1.png" alt="plot of chunk unnamed-chunk-23"><div class="figcaption">plot of chunk unnamed-chunk-23</div>
-</div>
+<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/gcds_md_plot.html">gcds_md_plot</a></span><span class="op">(</span><span class="va">diag</span>, data <span class="op">=</span> <span class="va">data</span>, metric <span class="op">=</span> <span class="st">"Strength"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Error in `gcds_md_plot()`:</span></span>
+<span><span class="co">#&gt; ! diag must be an influenceDiagnostic object or a data frame with diff_vectors attribute.</span></span></code></pre></div>
 <p><strong>Or</strong> using the output of Step 4 directly:</p>
-<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/gcds_md_plot.html">gcds_md_plot</a></span><span class="op">(</span><span class="va">gcd_res</span>, data <span class="op">=</span> <span class="va">data</span>, metric <span class="op">=</span> <span class="st">"Strength"</span><span class="op">)</span></span></code></pre></div>
 <div class="float">
 <img src="figure/unnamed-chunk-24-1.png" alt="plot of chunk unnamed-chunk-24"><div class="figcaption">plot of chunk unnamed-chunk-24</div>

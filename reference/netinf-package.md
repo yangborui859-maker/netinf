@@ -25,6 +25,10 @@ All four steps can be run manually, or through a single all-in-one
 function,
 [`influence_diagnostic()`](https://yangborui859-maker.github.io/netinf/reference/influence_diagnostic.md).
 
+[`calculate_edge_influence()`](https://yangborui859-maker.github.io/netinf/reference/calculate_edge_influence.md)
+summarizes edge inclusion, signs, weight changes, and structural changes
+across fitted single-case deletion networks.
+
 ## Getting started
 
 The recommended workflow:
@@ -44,6 +48,12 @@ The recommended workflow:
 Or run all four steps in one call with
 [`influence_diagnostic()`](https://yangborui859-maker.github.io/netinf/reference/influence_diagnostic.md).
 
+For edge-level diagnostics, pass the single-case leave-one-out result
+from
+[`leave_one_out_analysis()`](https://yangborui859-maker.github.io/netinf/reference/leave_one_out_analysis.md)
+or an `influenceDiagnostic` object containing such a result to
+[`calculate_edge_influence()`](https://yangborui859-maker.github.io/netinf/reference/calculate_edge_influence.md).
+
 See
 [`vignette("netinf-quickstart", package = "netinf")`](https://yangborui859-maker.github.io/netinf/articles/netinf-quickstart.md)
 for a quick start, or
@@ -57,6 +67,12 @@ a full walkthrough.
 
 - [`loo_plot()`](https://yangborui859-maker.github.io/netinf/reference/plot.looAnalysis.md)
   — plot of leave one out analysis
+
+- [`edge_inclusion_plot()`](https://yangborui859-maker.github.io/netinf/reference/edge_inclusion_plot.md)
+  displays edge sign proportions across deletion fits.
+
+- [`edge_influence_plot()`](https://yangborui859-maker.github.io/netinf/reference/edge_influence_plot.md)
+  displays case-specific weight changes for one edge.
 
 - [`gcds_plot()`](https://yangborui859-maker.github.io/netinf/reference/gcds_plot.md)
   — gCD vs centrality change
