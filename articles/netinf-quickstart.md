@@ -134,10 +134,11 @@ loo_res <- leave_one_out_analysis(
   default          = "EBICglasso",
   verbose            = FALSE
 )
-#> Warning in EBICglassoCore(S = S, n = n, gamma = gamma, penalize.diagonal = penalize.diagonal, : A dense regularized
-#> network was selected (lambda < 0.1 * lambda.max). Recent work indicates a possible drop in specificity. Interpret the
-#> presence of the smallest edges with care. Setting threshold = TRUE will enforce higher specificity, at the cost of
-#> sensitivity.
+#> Warning in EBICglassoCore(S = S, n = n, gamma = gamma, penalize.diagonal =
+#> penalize.diagonal, : A dense regularized network was selected (lambda < 0.1 *
+#> lambda.max). Recent work indicates a possible drop in specificity. Interpret
+#> the presence of the smallest edges with care. Setting threshold = TRUE will
+#> enforce higher specificity, at the cost of sensitivity.
 
 print(loo_res, detailed = TRUE)
 #> Leave-One-Out Analysis Results
@@ -152,14 +153,18 @@ print(loo_res, detailed = TRUE)
 #>                    0               1
 #> 
 #> Top 3 cases ranked by Total Structural Changes:
-#>  case_id empirical_influence global_weight-strength_change global_weight-strength_change(%) n_edges_disappeared
-#>      100           10.554229                  0.7557114974                      20.91975478                   6
-#>       73            9.837622                  0.0973086900                       2.69371836                   1
-#>       23            8.166919                  0.0009796011                       0.02711751                   0
-#>  n_edges_appeared n_edges_reversed
-#>                 0                0
-#>                 0                0
-#>                 0                0
+#>  case_id empirical_influence global_weight-strength_change
+#>      100           10.554229                  0.7557114974
+#>       73            9.837622                  0.0973086900
+#>       23            8.166919                  0.0009796011
+#>  global_weight-strength_change(%) n_edges_disappeared n_edges_appeared
+#>                       20.91975478                   6                0
+#>                        2.69371836                   1                0
+#>                        0.02711751                   0                0
+#>  n_edges_reversed
+#>                 0
+#>                 0
+#>                 0
 #> 
 #> 
 #> === Without Case 100: Structure Changes ===
@@ -215,10 +220,11 @@ loo_thr <- leave_one_out_analysis(
   default          = "EBICglasso",
   verbose            = FALSE
 )
-#> Warning in EBICglassoCore(S = S, n = n, gamma = gamma, penalize.diagonal = penalize.diagonal, : A dense regularized
-#> network was selected (lambda < 0.1 * lambda.max). Recent work indicates a possible drop in specificity. Interpret the
-#> presence of the smallest edges with care. Setting threshold = TRUE will enforce higher specificity, at the cost of
-#> sensitivity.
+#> Warning in EBICglassoCore(S = S, n = n, gamma = gamma, penalize.diagonal =
+#> penalize.diagonal, : A dense regularized network was selected (lambda < 0.1 *
+#> lambda.max). Recent work indicates a possible drop in specificity. Interpret
+#> the presence of the smallest edges with care. Setting threshold = TRUE will
+#> enforce higher specificity, at the cost of sensitivity.
 
 
 print(loo_thr, detailed = TRUE)
@@ -234,14 +240,18 @@ print(loo_thr, detailed = TRUE)
 #>                    0               1
 #> 
 #> Top 3 cases ranked by Total Structural Changes:
-#>  case_id empirical_influence global_weight-strength_change global_weight-strength_change(%) n_edges_disappeared
-#>      100           10.554229                  0.7557114974                      20.91975478                   6
-#>       73            9.837622                  0.0973086900                       2.69371836                   1
-#>       23            8.166919                  0.0009796011                       0.02711751                   0
-#>  n_edges_appeared n_edges_reversed
-#>                 0                0
-#>                 0                0
-#>                 0                0
+#>  case_id empirical_influence global_weight-strength_change
+#>      100           10.554229                  0.7557114974
+#>       73            9.837622                  0.0973086900
+#>       23            8.166919                  0.0009796011
+#>  global_weight-strength_change(%) n_edges_disappeared n_edges_appeared
+#>                       20.91975478                   6                0
+#>                        2.69371836                   1                0
+#>                        0.02711751                   0                0
+#>  n_edges_reversed
+#>                 0
+#>                 0
+#>                 0
 #> 
 #> 
 #> === Without Case 100: Structure Changes ===
@@ -297,10 +307,11 @@ lmo_res <- leave_one_out_analysis(
   default          = "EBICglasso",
   verbose            = FALSE
 )
-#> Warning in EBICglassoCore(S = S, n = n, gamma = gamma, penalize.diagonal = penalize.diagonal, : A dense regularized
-#> network was selected (lambda < 0.1 * lambda.max). Recent work indicates a possible drop in specificity. Interpret the
-#> presence of the smallest edges with care. Setting threshold = TRUE will enforce higher specificity, at the cost of
-#> sensitivity.
+#> Warning in EBICglassoCore(S = S, n = n, gamma = gamma, penalize.diagonal =
+#> penalize.diagonal, : A dense regularized network was selected (lambda < 0.1 *
+#> lambda.max). Recent work indicates a possible drop in specificity. Interpret
+#> the presence of the smallest edges with care. Setting threshold = TRUE will
+#> enforce higher specificity, at the cost of sensitivity.
 
 print(lmo_res, detailed = TRUE)
 #> Leave-Multiple-Out Analysis Results
@@ -340,18 +351,21 @@ gcd_res <- calculate_centrality_gCD(
   default     = "EBICglasso",
   verbose            = FALSE
 )
-#> Warning in EBICglassoCore(S = S, n = n, gamma = gamma, penalize.diagonal = penalize.diagonal, : A dense regularized
-#> network was selected (lambda < 0.1 * lambda.max). Recent work indicates a possible drop in specificity. Interpret the
-#> presence of the smallest edges with care. Setting threshold = TRUE will enforce higher specificity, at the cost of
-#> sensitivity.
-#> Warning in EBICglassoCore(S = S, n = n, gamma = gamma, penalize.diagonal = penalize.diagonal, : A dense regularized
-#> network was selected (lambda < 0.1 * lambda.max). Recent work indicates a possible drop in specificity. Interpret the
-#> presence of the smallest edges with care. Setting threshold = TRUE will enforce higher specificity, at the cost of
-#> sensitivity.
-#> Warning in EBICglassoCore(S = S, n = n, gamma = gamma, penalize.diagonal = penalize.diagonal, : A dense regularized
-#> network was selected (lambda < 0.1 * lambda.max). Recent work indicates a possible drop in specificity. Interpret the
-#> presence of the smallest edges with care. Setting threshold = TRUE will enforce higher specificity, at the cost of
-#> sensitivity.
+#> Warning in EBICglassoCore(S = S, n = n, gamma = gamma, penalize.diagonal =
+#> penalize.diagonal, : A dense regularized network was selected (lambda < 0.1 *
+#> lambda.max). Recent work indicates a possible drop in specificity. Interpret
+#> the presence of the smallest edges with care. Setting threshold = TRUE will
+#> enforce higher specificity, at the cost of sensitivity.
+#> Warning in EBICglassoCore(S = S, n = n, gamma = gamma, penalize.diagonal =
+#> penalize.diagonal, : A dense regularized network was selected (lambda < 0.1 *
+#> lambda.max). Recent work indicates a possible drop in specificity. Interpret
+#> the presence of the smallest edges with care. Setting threshold = TRUE will
+#> enforce higher specificity, at the cost of sensitivity.
+#> Warning in EBICglassoCore(S = S, n = n, gamma = gamma, penalize.diagonal =
+#> penalize.diagonal, : A dense regularized network was selected (lambda < 0.1 *
+#> lambda.max). Recent work indicates a possible drop in specificity. Interpret
+#> the presence of the smallest edges with care. Setting threshold = TRUE will
+#> enforce higher specificity, at the cost of sensitivity.
 
 print(gcd_res, n = 10)
 #> 
@@ -393,26 +407,26 @@ influence_plot(empic, largest_x = 3)
 #> Note: no row names found; using 1:n as case IDs.
 ```
 
-![plot of chunk unnamed-chunk-10](figure/unnamed-chunk-10-1.png)
-
-plot of chunk unnamed-chunk-10
+![Empirical influence values by case, with the largest absolute values
+labeled](figure/quickstart-influence-plot-1.png)
 
 #### loo_plot
 
 ``` r
 
 loo_plot(loo_res, n = 1)
-#> Warning in avgW * (esize - 1): longer object length is not a multiple of shorter object length
-#> Warning in (function (input, ..., layout, groups, minimum, maximum, cut, : Length of 'asize' is not equal to the number
-#> of edges
-#> Warning in avgW * (esize - 1): longer object length is not a multiple of shorter object length
-#> Warning in (function (input, ..., layout, groups, minimum, maximum, cut, : Length of 'asize' is not equal to the number
-#> of edges
+#> Warning in avgW * (esize - 1): longer object length is not a multiple of
+#> shorter object length
+#> Warning in (function (input, ..., layout, groups, minimum, maximum, cut, :
+#> Length of 'asize' is not equal to the number of edges
+#> Warning in avgW * (esize - 1): longer object length is not a multiple of
+#> shorter object length
+#> Warning in (function (input, ..., layout, groups, minimum, maximum, cut, :
+#> Length of 'asize' is not equal to the number of edges
 ```
 
-![plot of chunk unnamed-chunk-11](figure/unnamed-chunk-11-1.png)
-
-plot of chunk unnamed-chunk-11
+![Network before and after removing the case with the most structural
+edge changes](figure/quickstart-loo-plot-1.png)
 
 #### gcds_plot
 
@@ -421,9 +435,8 @@ plot of chunk unnamed-chunk-11
 gcds_plot(gcd_res, metrics = "Strength")
 ```
 
-![plot of chunk unnamed-chunk-12](figure/unnamed-chunk-12-1.png)
-
-plot of chunk unnamed-chunk-12
+![Mean absolute change in node strength versus generalized Cook's
+distance by case](figure/quickstart-gcds-strength-plot-1.png)
 
 #### gcds_md_plot
 
@@ -432,9 +445,9 @@ plot of chunk unnamed-chunk-12
 gcds_md_plot(gcd_res, data = test_data, metric = "Strength")
 ```
 
-![plot of chunk unnamed-chunk-13](figure/unnamed-chunk-13-1.png)
-
-plot of chunk unnamed-chunk-13
+![Mean absolute change in node strength versus Mahalanobis distance,
+with bubble size showing generalized Cook's
+distance](figure/quickstart-gcds-md-strength-plot-1.png)
 
 ### Tips
 
