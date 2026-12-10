@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">netinf</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.5</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -124,9 +124,7 @@ drawn in each bootstrap sample.</p>
 <span>  nBoots  <span class="op">=</span> <span class="fl">5000</span>,</span>
 <span>  default <span class="op">=</span> <span class="st">"EBICglasso"</span>,</span>
 <span>  verbose <span class="op">=</span> <span class="cn">FALSE</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt; Note: bootnet will store only the following statistics:  edge, strength, outStrength, inStrength</span></span>
-<span><span class="co">#&gt; Note: Network with lowest lambda selected as best network: assumption of sparsity might be violated.</span></span></code></pre></div>
+<span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="step-2-empirical-influence-per-case">Step 2: empirical influence per case<a class="anchor" aria-label="anchor" href="#step-2-empirical-influence-per-case"></a>
@@ -137,15 +135,15 @@ indices into a numeric influence value per case.</p>
 <code class="sourceCode R"><span><span class="va">empic</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/calculate_empirical_influence.html">calculate_empirical_influence</a></span><span class="op">(</span><span class="va">boot_res</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">empic</span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; === Empirical Influence ===</span></span>
 <span><span class="co">#&gt; Summary Statistics of Influence Values:</span></span>
-<span><span class="co">#&gt;    Min Median   Mean    Max     SD </span></span>
-<span><span class="co">#&gt; -7.784 -0.456  0.000 10.554  2.885 </span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;    Min Median   Mean    Max     SD</span></span>
+<span><span class="co">#&gt; -7.784 -0.456  0.000 10.554  2.885</span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; * Use `print(x, n = 5)` to view top cases, or `print(x, detailed = TRUE)` to view all.</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">empic</span>, n <span class="op">=</span> <span class="fl">10</span><span class="op">)</span>   <span class="co"># 10 cases with largest absolute value</span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; === Empirical Influence ===</span></span>
 <span><span class="co">#&gt;  Case_ID Influence</span></span>
 <span><span class="co">#&gt;      100    10.554</span></span>
@@ -187,76 +185,67 @@ and re-estimates the network to see what changes.</p>
 <span>  default          <span class="op">=</span> <span class="st">"EBICglasso"</span>,</span>
 <span>  verbose            <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning in EBICglassoCore(S = S, n = n, gamma = gamma, penalize.diagonal =</span></span>
-<span><span class="co">#&gt; penalize.diagonal, : A dense regularized network was selected (lambda &lt; 0.1 *</span></span>
-<span><span class="co">#&gt; lambda.max). Recent work indicates a possible drop in specificity. Interpret</span></span>
-<span><span class="co">#&gt; the presence of the smallest edges with care. Setting threshold = TRUE will</span></span>
-<span><span class="co">#&gt; enforce higher specificity, at the cost of sensitivity.</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">loo_res</span>, detailed <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Leave-One-Out Analysis Results</span></span>
 <span><span class="co">#&gt; ==============================</span></span>
 <span><span class="co">#&gt; Selection method: top_3</span></span>
 <span><span class="co">#&gt; Number of cases analyzed: 3</span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Summary of Structural Changes:</span></span>
 <span><span class="co">#&gt;  Total_Edges_Changed Number_of_Cases</span></span>
 <span><span class="co">#&gt;                    6               1</span></span>
 <span><span class="co">#&gt;                    1               1</span></span>
 <span><span class="co">#&gt;                    0               1</span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Top 3 cases ranked by Total Structural Changes:</span></span>
-<span><span class="co">#&gt;  case_id empirical_influence global_weight-strength_change</span></span>
-<span><span class="co">#&gt;      100           10.554229                  0.7557114974</span></span>
-<span><span class="co">#&gt;       73            9.837622                  0.0973086900</span></span>
-<span><span class="co">#&gt;       23            8.166919                  0.0009796011</span></span>
-<span><span class="co">#&gt;  global_weight-strength_change(%) n_edges_disappeared n_edges_appeared</span></span>
-<span><span class="co">#&gt;                       20.91975478                   6                0</span></span>
-<span><span class="co">#&gt;                        2.69371836                   1                0</span></span>
-<span><span class="co">#&gt;                        0.02711751                   0                0</span></span>
+<span><span class="co">#&gt;  case_id empirical_influence global_weight-strength_change global_weight-strength_change(%) n_edges_disappeared n_edges_appeared</span></span>
+<span><span class="co">#&gt;      100           10.554229                  0.7557114974                      20.91975478                   6                0</span></span>
+<span><span class="co">#&gt;       73            9.837622                  0.0973086900                       2.69371836                   1                0</span></span>
+<span><span class="co">#&gt;       23            8.166919                  0.0009796011                       0.02711751                   0                0</span></span>
 <span><span class="co">#&gt;  n_edges_reversed</span></span>
 <span><span class="co">#&gt;                 0</span></span>
 <span><span class="co">#&gt;                 0</span></span>
 <span><span class="co">#&gt;                 0</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;</span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; === Without Case 100: Structure Changes ===</span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Edges disappeared:</span></span>
-<span><span class="co">#&gt;   x2 -- x6 : 0.038092121741292263 -&gt; 0 </span></span>
-<span><span class="co">#&gt;   x2 -- x7 : -0.070443780586514806 -&gt; 0 </span></span>
-<span><span class="co">#&gt;   x4 -- x7 : 0.025130867389584893 -&gt; 0 </span></span>
-<span><span class="co">#&gt;   x6 -- x7 : 0.027369962399648878 -&gt; 0 </span></span>
-<span><span class="co">#&gt;   x3 -- x8 : 0.040670512932712358 -&gt; 0 </span></span>
-<span><span class="co">#&gt;   x7 -- x9 : 0.032621213662403996 -&gt; 0 </span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;   x2 -- x6 : 0.038092121741292263 -&gt; 0</span></span>
+<span><span class="co">#&gt;   x2 -- x7 : -0.070443780586514806 -&gt; 0</span></span>
+<span><span class="co">#&gt;   x4 -- x7 : 0.025130867389584893 -&gt; 0</span></span>
+<span><span class="co">#&gt;   x6 -- x7 : 0.027369962399648878 -&gt; 0</span></span>
+<span><span class="co">#&gt;   x3 -- x8 : 0.040670512932712358 -&gt; 0</span></span>
+<span><span class="co">#&gt;   x7 -- x9 : 0.032621213662403996 -&gt; 0</span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Edges appeared:</span></span>
 <span><span class="co">#&gt;   None</span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Edge sign reversals:</span></span>
 <span><span class="co">#&gt;   None</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;</span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; === Without Case 73: Structure Changes ===</span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Edges disappeared:</span></span>
-<span><span class="co">#&gt;   x1 -- x8 : 0.014833658354640828 -&gt; 0 </span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;   x1 -- x8 : 0.014833658354640828 -&gt; 0</span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Edges appeared:</span></span>
 <span><span class="co">#&gt;   None</span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Edge sign reversals:</span></span>
 <span><span class="co">#&gt;   None</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;</span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; === Without Case 23: Structure Changes ===</span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Edges disappeared:</span></span>
 <span><span class="co">#&gt;   None</span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Edges appeared:</span></span>
 <span><span class="co">#&gt;   None</span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Edge sign reversals:</span></span>
 <span><span class="co">#&gt;   None</span></span></code></pre></div>
 <p><strong>Option 2 — by threshold:</strong></p>
@@ -269,77 +258,67 @@ and re-estimates the network to see what changes.</p>
 <span>  default          <span class="op">=</span> <span class="st">"EBICglasso"</span>,</span>
 <span>  verbose            <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning in EBICglassoCore(S = S, n = n, gamma = gamma, penalize.diagonal =</span></span>
-<span><span class="co">#&gt; penalize.diagonal, : A dense regularized network was selected (lambda &lt; 0.1 *</span></span>
-<span><span class="co">#&gt; lambda.max). Recent work indicates a possible drop in specificity. Interpret</span></span>
-<span><span class="co">#&gt; the presence of the smallest edges with care. Setting threshold = TRUE will</span></span>
-<span><span class="co">#&gt; enforce higher specificity, at the cost of sensitivity.</span></span>
-<span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">loo_thr</span>, detailed <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Leave-One-Out Analysis Results</span></span>
 <span><span class="co">#&gt; ==============================</span></span>
 <span><span class="co">#&gt; Selection method: threshold_8</span></span>
 <span><span class="co">#&gt; Number of cases analyzed: 3</span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Summary of Structural Changes:</span></span>
 <span><span class="co">#&gt;  Total_Edges_Changed Number_of_Cases</span></span>
 <span><span class="co">#&gt;                    6               1</span></span>
 <span><span class="co">#&gt;                    1               1</span></span>
 <span><span class="co">#&gt;                    0               1</span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Top 3 cases ranked by Total Structural Changes:</span></span>
-<span><span class="co">#&gt;  case_id empirical_influence global_weight-strength_change</span></span>
-<span><span class="co">#&gt;      100           10.554229                  0.7557114974</span></span>
-<span><span class="co">#&gt;       73            9.837622                  0.0973086900</span></span>
-<span><span class="co">#&gt;       23            8.166919                  0.0009796011</span></span>
-<span><span class="co">#&gt;  global_weight-strength_change(%) n_edges_disappeared n_edges_appeared</span></span>
-<span><span class="co">#&gt;                       20.91975478                   6                0</span></span>
-<span><span class="co">#&gt;                        2.69371836                   1                0</span></span>
-<span><span class="co">#&gt;                        0.02711751                   0                0</span></span>
+<span><span class="co">#&gt;  case_id empirical_influence global_weight-strength_change global_weight-strength_change(%) n_edges_disappeared n_edges_appeared</span></span>
+<span><span class="co">#&gt;      100           10.554229                  0.7557114974                      20.91975478                   6                0</span></span>
+<span><span class="co">#&gt;       73            9.837622                  0.0973086900                       2.69371836                   1                0</span></span>
+<span><span class="co">#&gt;       23            8.166919                  0.0009796011                       0.02711751                   0                0</span></span>
 <span><span class="co">#&gt;  n_edges_reversed</span></span>
 <span><span class="co">#&gt;                 0</span></span>
 <span><span class="co">#&gt;                 0</span></span>
 <span><span class="co">#&gt;                 0</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;</span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; === Without Case 100: Structure Changes ===</span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Edges disappeared:</span></span>
-<span><span class="co">#&gt;   x2 -- x6 : 0.038092121741292263 -&gt; 0 </span></span>
-<span><span class="co">#&gt;   x2 -- x7 : -0.070443780586514806 -&gt; 0 </span></span>
-<span><span class="co">#&gt;   x4 -- x7 : 0.025130867389584893 -&gt; 0 </span></span>
-<span><span class="co">#&gt;   x6 -- x7 : 0.027369962399648878 -&gt; 0 </span></span>
-<span><span class="co">#&gt;   x3 -- x8 : 0.040670512932712358 -&gt; 0 </span></span>
-<span><span class="co">#&gt;   x7 -- x9 : 0.032621213662403996 -&gt; 0 </span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;   x2 -- x6 : 0.038092121741292263 -&gt; 0</span></span>
+<span><span class="co">#&gt;   x2 -- x7 : -0.070443780586514806 -&gt; 0</span></span>
+<span><span class="co">#&gt;   x4 -- x7 : 0.025130867389584893 -&gt; 0</span></span>
+<span><span class="co">#&gt;   x6 -- x7 : 0.027369962399648878 -&gt; 0</span></span>
+<span><span class="co">#&gt;   x3 -- x8 : 0.040670512932712358 -&gt; 0</span></span>
+<span><span class="co">#&gt;   x7 -- x9 : 0.032621213662403996 -&gt; 0</span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Edges appeared:</span></span>
 <span><span class="co">#&gt;   None</span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Edge sign reversals:</span></span>
 <span><span class="co">#&gt;   None</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;</span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; === Without Case 73: Structure Changes ===</span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Edges disappeared:</span></span>
-<span><span class="co">#&gt;   x1 -- x8 : 0.014833658354640828 -&gt; 0 </span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;   x1 -- x8 : 0.014833658354640828 -&gt; 0</span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Edges appeared:</span></span>
 <span><span class="co">#&gt;   None</span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Edge sign reversals:</span></span>
 <span><span class="co">#&gt;   None</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;</span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; === Without Case 23: Structure Changes ===</span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Edges disappeared:</span></span>
 <span><span class="co">#&gt;   None</span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Edges appeared:</span></span>
 <span><span class="co">#&gt;   None</span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Edge sign reversals:</span></span>
 <span><span class="co">#&gt;   None</span></span></code></pre></div>
 <p><strong>Option 3 — manually remove specific cases (multiple →
@@ -352,40 +331,73 @@ leave-multiple-out):</strong></p>
 <span>  default          <span class="op">=</span> <span class="st">"EBICglasso"</span>,</span>
 <span>  verbose            <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning in EBICglassoCore(S = S, n = n, gamma = gamma, penalize.diagonal =</span></span>
-<span><span class="co">#&gt; penalize.diagonal, : A dense regularized network was selected (lambda &lt; 0.1 *</span></span>
-<span><span class="co">#&gt; lambda.max). Recent work indicates a possible drop in specificity. Interpret</span></span>
-<span><span class="co">#&gt; the presence of the smallest edges with care. Setting threshold = TRUE will</span></span>
-<span><span class="co">#&gt; enforce higher specificity, at the cost of sensitivity.</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">lmo_res</span>, detailed <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Leave-Multiple-Out Analysis Results</span></span>
 <span><span class="co">#&gt; ===================================</span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Removed cases: 3, 7, 12</span></span>
 <span><span class="co">#&gt; Number of removed cases: 3</span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Summary:</span></span>
 <span><span class="co">#&gt;   case_ids global_weight-strength_change global_weight-strength_change(%)</span></span>
 <span><span class="co">#&gt; 1 3, 7, 12                   -0.05325883                        -1.474322</span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; === Without Cases 3, 7, 12: Structure Changes ===</span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Edges disappeared:</span></span>
 <span><span class="co">#&gt;   None</span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Edges appeared:</span></span>
 <span><span class="co">#&gt;   None</span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Edge sign reversals:</span></span>
 <span><span class="co">#&gt;   None</span></span></code></pre></div>
+</div>
+<div class="section level4">
+<h4 id="optional-edge-level-summary-of-loo-results">Optional: Edge-level summary of LOO results<a class="anchor" aria-label="anchor" href="#optional-edge-level-summary-of-loo-results"></a>
+</h4>
+<p>To complement the case-level summary,
+<code><a href="../reference/calculate_edge_influence.html">calculate_edge_influence()</a></code> shows how each edge’s weight
+changes across case deletions. By default it requires complete LOO.</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">loo_all</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/leave_one_out_analysis.html">leave_one_out_analysis</a></span><span class="op">(</span></span>
+<span>  influence_result <span class="op">=</span> <span class="va">empic</span>,</span>
+<span>  data             <span class="op">=</span> <span class="va">test_data</span>,</span>
+<span>  top_n            <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">test_data</span><span class="op">)</span>,</span>
+<span>  direction        <span class="op">=</span> <span class="st">"both"</span>,</span>
+<span>  default          <span class="op">=</span> <span class="st">"EBICglasso"</span>,</span>
+<span>  verbose          <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">edge_inf</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/calculate_edge_influence.html">calculate_edge_influence</a></span><span class="op">(</span><span class="va">loo_all</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">edge_inf</span><span class="op">$</span><span class="va">summary</span><span class="op">)</span></span>
+<span><span class="co">#&gt;   node1 node2 full_weight inclusion_prop positive_prop negative_prop zero_prop mean_loo_weight sd_loo_weight min_loo_weight</span></span>
+<span><span class="co">#&gt; 1    x1    x2   0.1009283              1             1             0         0       0.1005324   0.009827643     0.06323096</span></span>
+<span><span class="co">#&gt; 2    x1    x3   0.3130854              1             1             0         0       0.3119608   0.009063805     0.26073503</span></span>
+<span><span class="co">#&gt; 3    x2    x3   0.1510411              1             1             0         0       0.1497677   0.011981002     0.08821898</span></span>
+<span><span class="co">#&gt; 4    x1    x4   0.1550615              1             1             0         0       0.1545819   0.009165411     0.11989945</span></span>
+<span><span class="co">#&gt; 5    x2    x4   0.0000000              0             0             0         1       0.0000000   0.000000000     0.00000000</span></span>
+<span><span class="co">#&gt; 6    x3    x4   0.0000000              0             0             0         1       0.0000000   0.000000000     0.00000000</span></span>
+<span><span class="co">#&gt;   max_loo_weight max_abs_change most_influential_case n_max_ties n_disappeared n_appeared n_reversed</span></span>
+<span><span class="co">#&gt; 1      0.1412527     0.04032434                    81          1             0          0          0</span></span>
+<span><span class="co">#&gt; 2      0.3377283     0.05235038                   100          1             0          0          0</span></span>
+<span><span class="co">#&gt; 3      0.1800275     0.06282212                   100          1             0          0          0</span></span>
+<span><span class="co">#&gt; 4      0.1952236     0.04016209                    29          1             0          0          0</span></span>
+<span><span class="co">#&gt; 5      0.0000000     0.00000000                    NA          0             0          0          0</span></span>
+<span><span class="co">#&gt; 6      0.0000000     0.00000000                    NA          0             0          0          0</span></span></code></pre></div>
+<p>The <code>loo_res</code> above contains only three deletions. To
+summarize those fits, call
+<code>calculate_edge_influence(loo_res, require_complete = FALSE)</code>.
+The proportions then describe only those three evaluated LOO
+networks.</p>
 </div>
 <div class="section level4">
 <h4 id="step-4-centrality-gcd">Step 4: centrality gCD<a class="anchor" aria-label="anchor" href="#step-4-centrality-gcd"></a>
 </h4>
 <p><code><a href="../reference/calculate_centrality_gCD.html">calculate_centrality_gCD()</a></code> quantifies how much each case
 shifts the centrality vector.</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">gcd_res</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/calculate_centrality_gCD.html">calculate_centrality_gCD</a></span><span class="op">(</span></span>
 <span>  data        <span class="op">=</span> <span class="va">test_data</span>,</span>
 <span>  boot_result <span class="op">=</span> <span class="va">boot_res</span>,</span>
@@ -394,41 +406,26 @@ shifts the centrality vector.</p>
 <span>  default     <span class="op">=</span> <span class="st">"EBICglasso"</span>,</span>
 <span>  verbose            <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning in EBICglassoCore(S = S, n = n, gamma = gamma, penalize.diagonal =</span></span>
-<span><span class="co">#&gt; penalize.diagonal, : A dense regularized network was selected (lambda &lt; 0.1 *</span></span>
-<span><span class="co">#&gt; lambda.max). Recent work indicates a possible drop in specificity. Interpret</span></span>
-<span><span class="co">#&gt; the presence of the smallest edges with care. Setting threshold = TRUE will</span></span>
-<span><span class="co">#&gt; enforce higher specificity, at the cost of sensitivity.</span></span>
-<span><span class="co">#&gt; Warning in EBICglassoCore(S = S, n = n, gamma = gamma, penalize.diagonal =</span></span>
-<span><span class="co">#&gt; penalize.diagonal, : A dense regularized network was selected (lambda &lt; 0.1 *</span></span>
-<span><span class="co">#&gt; lambda.max). Recent work indicates a possible drop in specificity. Interpret</span></span>
-<span><span class="co">#&gt; the presence of the smallest edges with care. Setting threshold = TRUE will</span></span>
-<span><span class="co">#&gt; enforce higher specificity, at the cost of sensitivity.</span></span>
-<span><span class="co">#&gt; Warning in EBICglassoCore(S = S, n = n, gamma = gamma, penalize.diagonal =</span></span>
-<span><span class="co">#&gt; penalize.diagonal, : A dense regularized network was selected (lambda &lt; 0.1 *</span></span>
-<span><span class="co">#&gt; lambda.max). Recent work indicates a possible drop in specificity. Interpret</span></span>
-<span><span class="co">#&gt; the presence of the smallest edges with care. Setting threshold = TRUE will</span></span>
-<span><span class="co">#&gt; enforce higher specificity, at the cost of sensitivity.</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">gcd_res</span>, n <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; === Centrality generalized Cook's Distance (gCD) ===</span></span>
 <span><span class="co">#&gt; Top 10 cases per metric:</span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; --- Metric: Strength ---</span></span>
 <span><span class="co">#&gt;  Case_ID   gCD</span></span>
 <span><span class="co">#&gt;      100 2.670</span></span>
 <span><span class="co">#&gt;       75 0.107</span></span>
 <span><span class="co">#&gt;       50 0.105</span></span>
 <span><span class="co">#&gt;       25 0.092</span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; --- Metric: Closeness ---</span></span>
 <span><span class="co">#&gt;  Case_ID   gCD</span></span>
 <span><span class="co">#&gt;      100 2.210</span></span>
 <span><span class="co">#&gt;       75 0.154</span></span>
 <span><span class="co">#&gt;       25 0.106</span></span>
 <span><span class="co">#&gt;       50 0.063</span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; --- Metric: Betweenness ---</span></span>
 <span><span class="co">#&gt;  Case_ID   gCD</span></span>
 <span><span class="co">#&gt;      100 3.024</span></span>
@@ -440,58 +437,79 @@ shifts the centrality vector.</p>
 <div class="section level3">
 <h3 id="visualization">Visualization<a class="anchor" aria-label="anchor" href="#visualization"></a>
 </h3>
-<p>Three plot functions work with either the all-in-one object or
-individual step outputs.</p>
+<p>Plot inputs depend on the function. The examples below use results
+from the manual workflow.</p>
 <div class="section level4">
 <h4 id="influence_plot">influence_plot<a class="anchor" aria-label="anchor" href="#influence_plot"></a>
 </h4>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/influence_plot.html">influence_plot</a></span><span class="op">(</span><span class="va">empic</span>, largest_x <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Note: no row names found; using 1:n as case IDs.</span></span></code></pre></div>
-<p><img src="figure/quickstart-influence-plot-1.png" alt="Empirical influence values by case, with the largest absolute values labeled"></p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/influence_plot.html">influence_plot</a></span><span class="op">(</span><span class="va">empic</span>, largest_x <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
+<div class="figure">
+<img src="figure/quickstart-influence-plot-1.png" alt="Empirical influence values by case, with the largest absolute values labeled"><p class="caption">
+plot of chunk quickstart-influence-plot
+</p>
+</div>
 </div>
 <div class="section level4">
 <h4 id="loo_plot">loo_plot<a class="anchor" aria-label="anchor" href="#loo_plot"></a>
 </h4>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/plot.looAnalysis.html">loo_plot</a></span><span class="op">(</span><span class="va">loo_res</span>, n <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning in avgW * (esize - 1): longer object length is not a multiple of</span></span>
-<span><span class="co">#&gt; shorter object length</span></span>
-<span><span class="co">#&gt; Warning in (function (input, ..., layout, groups, minimum, maximum, cut, :</span></span>
-<span><span class="co">#&gt; Length of 'asize' is not equal to the number of edges</span></span>
-<span><span class="co">#&gt; Warning in avgW * (esize - 1): longer object length is not a multiple of</span></span>
-<span><span class="co">#&gt; shorter object length</span></span>
-<span><span class="co">#&gt; Warning in (function (input, ..., layout, groups, minimum, maximum, cut, :</span></span>
-<span><span class="co">#&gt; Length of 'asize' is not equal to the number of edges</span></span></code></pre></div>
-<p><img src="figure/quickstart-loo-plot-1.png" alt="Network before and after removing the case with the most structural edge changes"></p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/plot.looAnalysis.html">loo_plot</a></span><span class="op">(</span><span class="va">loo_res</span>, n <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
+<div class="figure">
+<img src="figure/quickstart-loo-plot-1.png" alt="Network before and after removing the case with the most structural edge changes"><p class="caption">
+plot of chunk quickstart-loo-plot
+</p>
+</div>
+</div>
+<div class="section level4">
+<h4 id="edge_inclusion_plot">edge_inclusion_plot<a class="anchor" aria-label="anchor" href="#edge_inclusion_plot"></a>
+</h4>
+<p>This plot uses the <code>edgeInfluence</code> object from
+<code><a href="../reference/calculate_edge_influence.html">calculate_edge_influence()</a></code>. For each displayed edge, it
+shows the proportions of evaluated LOO fits with positive, negative, and
+zero weights.</p>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/edge_inclusion_plot.html">edge_inclusion_plot</a></span><span class="op">(</span><span class="va">edge_inf</span>, show_never_present <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level4">
+<h4 id="edge_influence_plot">edge_influence_plot<a class="anchor" aria-label="anchor" href="#edge_influence_plot"></a>
+</h4>
+<p>This plot takes the same <code>edgeInfluence</code> object and the
+names of two nodes. It shows signed weight changes for the selected edge
+(full-sample weight minus LOO weight), with original case IDs and change
+types.</p>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/edge_influence_plot.html">edge_influence_plot</a></span><span class="op">(</span><span class="va">edge_inf</span>, <span class="st">"x2"</span>, <span class="st">"x6"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="gcds_plot">gcds_plot<a class="anchor" aria-label="anchor" href="#gcds_plot"></a>
 </h4>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/gcds_plot.html">gcds_plot</a></span><span class="op">(</span><span class="va">gcd_res</span>, metrics <span class="op">=</span> <span class="st">"Strength"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="figure/quickstart-gcds-strength-plot-1.png" alt="Mean absolute change in node strength versus generalized Cook's distance by case"></p>
+<div class="figure">
+<img src="figure/quickstart-gcds-strength-plot-1.png" alt="Mean absolute change in node strength versus generalized Cook's distance by case"><p class="caption">
+plot of chunk quickstart-gcds-strength-plot
+</p>
+</div>
 </div>
 <div class="section level4">
 <h4 id="gcds_md_plot">gcds_md_plot<a class="anchor" aria-label="anchor" href="#gcds_md_plot"></a>
 </h4>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/gcds_md_plot.html">gcds_md_plot</a></span><span class="op">(</span><span class="va">gcd_res</span>, data <span class="op">=</span> <span class="va">test_data</span>, metric <span class="op">=</span> <span class="st">"Strength"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="figure/quickstart-gcds-md-strength-plot-1.png" alt="Mean absolute change in node strength versus Mahalanobis distance, with bubble size showing generalized Cook's distance"></p>
+<div class="figure">
+<img src="figure/quickstart-gcds-md-strength-plot-1.png" alt="Mean absolute change in node strength versus Mahalanobis distance, with bubble size showing generalized Cook's distance"><p class="caption">
+plot of chunk quickstart-gcds-md-strength-plot
+</p>
+</div>
 </div>
 </div>
 <div class="section level3">
 <h3 id="tips">Tips<a class="anchor" aria-label="anchor" href="#tips"></a>
 </h3>
 <ul>
-<li>If you already ran <code><a href="../reference/bootnet_with_indices.html">bootnet_with_indices()</a></code>, pass the
-result to <code><a href="../reference/influence_diagnostic.html">influence_diagnostic()</a></code> to skip Step 1:</li>
 <li>Only <code>default = "EBICglasso"</code> is currently
 supported.</li>
-<li>
-<code><a href="../reference/calculate_centrality_gCD.html">calculate_centrality_gCD()</a></code> needs <code>case_ids</code>;
-these can be any cases you want to diagnose—they do not have to come
-from <code><a href="../reference/leave_one_out_analysis.html">leave_one_out_analysis()</a></code>.</li>
 </ul>
 </div>
 <div class="section level3">

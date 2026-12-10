@@ -1,6 +1,6 @@
 # Changelog
 
-## netinf (development version)
+## netinf 0.1.5
 
 - Added
   [`calculate_edge_influence()`](https://yangborui859-maker.github.io/netinf/reference/calculate_edge_influence.md)

@@ -13,13 +13,13 @@ Source:
 [`DESCRIPTION`](https://github.com/yangborui859-maker/netinf/blob/dev/DESCRIPTION)
 
 Yang B, Cheung S (2026). *netinf: Diagnostics for Influential Cases in
-Network Analysis*. R package version 0.1.4,
+Network Analysis*. R package version 0.1.5,
 <https://yangborui859-maker.github.io/netinf/>.
 
     @Manual{,
       title = {netinf: Diagnostics for Influential Cases in Network Analysis},
       author = {Borui Yang and Shu Fai Cheung},
       year = {2026},
-      note = {R package version 0.1.4},
+      note = {R package version 0.1.5},
       url = {https://yangborui859-maker.github.io/netinf/},
     }
