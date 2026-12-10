@@ -197,13 +197,13 @@ the manual workflow.
 
 ### influence_plot
 
-```{r quickstart-influence-plot, fig.alt = "Empirical influence values by case, with the largest absolute values labeled"}
+```{r quickstart-influence-plot}
 influence_plot(empic, largest_x = 3)
 ```
 
 ### loo_plot
 
-```{r quickstart-loo-plot, fig.alt = "Network before and after removing the case with the most structural edge changes"}
+```{r quickstart-loo-plot}
 loo_plot(loo_res, n = 1)
 ```
 
@@ -213,7 +213,7 @@ This plot uses the `edgeInfluence` object from `calculate_edge_influence()`.
 For each displayed edge, it shows the proportions of evaluated LOO fits
 with positive, negative, and zero weights.
 
-```{r quickstart-edge-inclusion-plot, eval = FALSE}
+```{r quickstart-edge-inclusion-plot}
 edge_inclusion_plot(edge_inf, show_never_present = TRUE)
 ```
 
@@ -223,19 +223,19 @@ This plot takes the same `edgeInfluence` object and the names of two nodes.
 It shows signed weight changes for the selected edge (full-sample weight
 minus LOO weight), with original case IDs and change types.
 
-```{r quickstart-edge-influence-plot, eval = FALSE}
+```{r quickstart-edge-influence-plot}
 edge_influence_plot(edge_inf, "x2", "x6")
 ```
 
 ### gcds_plot
 
-```{r quickstart-gcds-strength-plot, fig.alt = "Mean absolute change in node strength versus generalized Cook's distance by case"}
+```{r quickstart-gcds-strength-plot}
 gcds_plot(gcd_res, metrics = "Strength")
 ```
 
 ### gcds_md_plot
 
-```{r quickstart-gcds-md-strength-plot, fig.alt = "Mean absolute change in node strength versus Mahalanobis distance, with bubble size showing generalized Cook's distance"}
+```{r quickstart-gcds-md-strength-plot}
 gcds_md_plot(gcd_res, data = test_data, metric = "Strength")
 ```
 

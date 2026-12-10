@@ -704,7 +704,8 @@ influence_plot(empic, largest_x = 3)
 
 `loo_plot()` (or `plot()` applied to a `looAnalysis` object) generates a
 side-by-side network comparison before and after removing an influential case.
-It highlights topological changes with thick lines.
+Blue edges mark disappearances, appearances, and sign reversals.
+Line width reflects the absolute edge weight.
 
 **Accepted inputs:**
 
