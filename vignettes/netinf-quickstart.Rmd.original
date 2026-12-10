@@ -149,6 +149,29 @@ lmo_res <- leave_one_out_analysis(
 print(lmo_res, detailed = TRUE)
 ```
 
+### Optional: Edge-level summary of LOO results
+
+To complement the case-level summary, `calculate_edge_influence()` shows
+how each edge's weight changes across case deletions. By default it requires
+complete LOO.
+
+```{r}
+loo_all <- leave_one_out_analysis(
+  influence_result = empic,
+  data             = test_data,
+  top_n            = nrow(test_data),
+  direction        = "both",
+  default          = "EBICglasso",
+  verbose          = FALSE
+)
+edge_inf <- calculate_edge_influence(loo_all)
+head(edge_inf$summary)
+```
+
+The `loo_res` above contains only three deletions. To summarize those fits,
+call `calculate_edge_influence(loo_res, require_complete = FALSE)`. The
+proportions then describe only those three evaluated LOO networks.
+
 ### Step 4: centrality gCD
 
 `calculate_centrality_gCD()` quantifies how much each case shifts the
@@ -169,8 +192,8 @@ print(gcd_res, n = 10)
 
 ## Visualization
 
-Three plot functions work with either the all-in-one object or individual
-step outputs.
+Plot inputs depend on the function. The examples below use results from
+the manual workflow.
 
 ### influence_plot
 
@@ -182,6 +205,26 @@ influence_plot(empic, largest_x = 3)
 
 ```{r quickstart-loo-plot, fig.alt = "Network before and after removing the case with the most structural edge changes"}
 loo_plot(loo_res, n = 1)
+```
+
+### edge_inclusion_plot
+
+This plot uses the `edgeInfluence` object from `calculate_edge_influence()`.
+For each displayed edge, it shows the proportions of evaluated LOO fits
+with positive, negative, and zero weights.
+
+```{r quickstart-edge-inclusion-plot, eval = FALSE}
+edge_inclusion_plot(edge_inf, show_never_present = TRUE)
+```
+
+### edge_influence_plot
+
+This plot takes the same `edgeInfluence` object and the names of two nodes.
+It shows signed weight changes for the selected edge (full-sample weight
+minus LOO weight), with original case IDs and change types.
+
+```{r quickstart-edge-influence-plot, eval = FALSE}
+edge_influence_plot(edge_inf, "x2", "x6")
 ```
 
 ### gcds_plot
@@ -198,11 +241,7 @@ gcds_md_plot(gcd_res, data = test_data, metric = "Strength")
 
 ## Tips
 
-- If you already ran `bootnet_with_indices()`, pass the result to
-  `influence_diagnostic()` to skip Step 1:
 - Only `default = "EBICglasso"` is currently supported.
-- `calculate_centrality_gCD()` needs `case_ids`; these can be any cases you
-  want to diagnose—they do not have to come from `leave_one_out_analysis()`.
 
 ## Next steps
 

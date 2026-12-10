@@ -659,7 +659,7 @@ The next section shows how to run all four steps in **one call** with
 Step 1 (`bootnet_with_indices()`) is **optional** and depends on the input:
 if you pass raw data, the function runs four steps for you; if you pass an `bootnetWithIndices` object, the function skips the first step and reuses your existing bootstrap result. Which input to use depends on your workflow.
 
-```{r, eval = FALSE, purl = FALSE}
+```{r, purl = FALSE}
 diag <- influence_diagnostic(
   data               = data,
   nBoots             = 5000,
