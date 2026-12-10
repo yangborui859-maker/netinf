@@ -186,6 +186,7 @@ and re-estimates the network to see what changes.</p>
 <span>  verbose            <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span>
 <span></span>
+<span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">loo_res</span>, detailed <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Leave-One-Out Analysis Results</span></span>
 <span><span class="co">#&gt; ==============================</span></span>
@@ -259,6 +260,8 @@ and re-estimates the network to see what changes.</p>
 <span>  verbose            <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span>
 <span></span>
+<span></span>
+<span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">loo_thr</span>, detailed <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Leave-One-Out Analysis Results</span></span>
 <span><span class="co">#&gt; ==============================</span></span>
@@ -331,6 +334,7 @@ leave-multiple-out):</strong></p>
 <span>  default          <span class="op">=</span> <span class="st">"EBICglasso"</span>,</span>
 <span>  verbose            <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span>
+<span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">lmo_res</span>, detailed <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Leave-Multiple-Out Analysis Results</span></span>
@@ -407,6 +411,7 @@ shifts the centrality vector.</p>
 <span>  verbose            <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span>
 <span></span>
+<span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">gcd_res</span>, n <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span>
 <span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; === Centrality generalized Cook's Distance (gCD) ===</span></span>
@@ -444,10 +449,8 @@ from the manual workflow.</p>
 </h4>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/influence_plot.html">influence_plot</a></span><span class="op">(</span><span class="va">empic</span>, largest_x <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
-<div class="figure">
-<img src="figure/quickstart-influence-plot-1.png" alt="Empirical influence values by case, with the largest absolute values labeled"><p class="caption">
-plot of chunk quickstart-influence-plot
-</p>
+<div class="float">
+<img src="figure/quickstart-influence-plot-1.png" alt="plot of chunk quickstart-influence-plot"><div class="figcaption">plot of chunk quickstart-influence-plot</div>
 </div>
 </div>
 <div class="section level4">
@@ -455,10 +458,8 @@ plot of chunk quickstart-influence-plot
 </h4>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/plot.looAnalysis.html">loo_plot</a></span><span class="op">(</span><span class="va">loo_res</span>, n <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
-<div class="figure">
-<img src="figure/quickstart-loo-plot-1.png" alt="Network before and after removing the case with the most structural edge changes"><p class="caption">
-plot of chunk quickstart-loo-plot
-</p>
+<div class="float">
+<img src="figure/quickstart-loo-plot-1.png" alt="plot of chunk quickstart-loo-plot"><div class="figcaption">plot of chunk quickstart-loo-plot</div>
 </div>
 </div>
 <div class="section level4">
@@ -470,6 +471,10 @@ shows the proportions of evaluated LOO fits with positive, negative, and
 zero weights.</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/edge_inclusion_plot.html">edge_inclusion_plot</a></span><span class="op">(</span><span class="va">edge_inf</span>, show_never_present <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<div class="float">
+<img src="figure/quickstart-edge-inclusion-plot-1.png" alt="plot of chunk quickstart-edge-inclusion-plot"><div class="figcaption">plot of chunk
+quickstart-edge-inclusion-plot</div>
+</div>
 </div>
 <div class="section level4">
 <h4 id="edge_influence_plot">edge_influence_plot<a class="anchor" aria-label="anchor" href="#edge_influence_plot"></a>
@@ -480,16 +485,19 @@ names of two nodes. It shows signed weight changes for the selected edge
 types.</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/edge_influence_plot.html">edge_influence_plot</a></span><span class="op">(</span><span class="va">edge_inf</span>, <span class="st">"x2"</span>, <span class="st">"x6"</span><span class="op">)</span></span></code></pre></div>
+<div class="float">
+<img src="figure/quickstart-edge-influence-plot-1.png" alt="plot of chunk quickstart-edge-influence-plot"><div class="figcaption">plot of chunk
+quickstart-edge-influence-plot</div>
+</div>
 </div>
 <div class="section level4">
 <h4 id="gcds_plot">gcds_plot<a class="anchor" aria-label="anchor" href="#gcds_plot"></a>
 </h4>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/gcds_plot.html">gcds_plot</a></span><span class="op">(</span><span class="va">gcd_res</span>, metrics <span class="op">=</span> <span class="st">"Strength"</span><span class="op">)</span></span></code></pre></div>
-<div class="figure">
-<img src="figure/quickstart-gcds-strength-plot-1.png" alt="Mean absolute change in node strength versus generalized Cook's distance by case"><p class="caption">
-plot of chunk quickstart-gcds-strength-plot
-</p>
+<div class="float">
+<img src="figure/quickstart-gcds-strength-plot-1.png" alt="plot of chunk quickstart-gcds-strength-plot"><div class="figcaption">plot of chunk
+quickstart-gcds-strength-plot</div>
 </div>
 </div>
 <div class="section level4">
@@ -497,10 +505,9 @@ plot of chunk quickstart-gcds-strength-plot
 </h4>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/gcds_md_plot.html">gcds_md_plot</a></span><span class="op">(</span><span class="va">gcd_res</span>, data <span class="op">=</span> <span class="va">test_data</span>, metric <span class="op">=</span> <span class="st">"Strength"</span><span class="op">)</span></span></code></pre></div>
-<div class="figure">
-<img src="figure/quickstart-gcds-md-strength-plot-1.png" alt="Mean absolute change in node strength versus Mahalanobis distance, with bubble size showing generalized Cook's distance"><p class="caption">
-plot of chunk quickstart-gcds-md-strength-plot
-</p>
+<div class="float">
+<img src="figure/quickstart-gcds-md-strength-plot-1.png" alt="plot of chunk quickstart-gcds-md-strength-plot"><div class="figcaption">plot of chunk
+quickstart-gcds-md-strength-plot</div>
 </div>
 </div>
 </div>

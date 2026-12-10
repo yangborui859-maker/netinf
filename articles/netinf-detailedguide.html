@@ -264,8 +264,7 @@ HolzingerSwineford1939 dataset in lavaan.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/class.html" class="external-link">class</a></span><span class="op">(</span><span class="va">boot_res</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "bootnetWithIndices" "bootnet"</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">boot_res</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "sampleTable" "bootTable"   "sample"      "boots"       "type"        "sampleSize"</span></span>
-<span><span class="co">#&gt; [7] "bootIndices"</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] "sampleTable" "bootTable"   "sample"      "boots"       "type"        "sampleSize"  "bootIndices"</span></span></code></pre></div>
 <p>In addition to the <code>bootnet</code> objects (<code>sample</code>,
 <code>boots</code>, <code>sampleTable</code>, <code>bootTable</code>,
 etc.), there is one extra object “bootIndices”:</p>
@@ -678,14 +677,14 @@ specified, only leave-multiple-out now)<a class="anchor" aria-label="anchor" hre
 <span><span class="co">#&gt;                    0               1</span></span>
 <span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Top 3 cases ranked by Total Structural Changes:</span></span>
-<span><span class="co">#&gt;  case_id empirical_influence global_weight-strength_change global_weight-strength_change(%)</span></span>
-<span><span class="co">#&gt;      100           10.554229                  0.7557114974                      20.91975478</span></span>
-<span><span class="co">#&gt;       73            9.837622                  0.0973086900                       2.69371836</span></span>
-<span><span class="co">#&gt;       23            8.166919                  0.0009796011                       0.02711751</span></span>
-<span><span class="co">#&gt;  n_edges_disappeared n_edges_appeared n_edges_reversed</span></span>
-<span><span class="co">#&gt;                    6                0                0</span></span>
-<span><span class="co">#&gt;                    1                0                0</span></span>
-<span><span class="co">#&gt;                    0                0                0</span></span>
+<span><span class="co">#&gt;  case_id empirical_influence global_weight-strength_change global_weight-strength_change(%) n_edges_disappeared n_edges_appeared</span></span>
+<span><span class="co">#&gt;      100           10.554229                  0.7557114974                      20.91975478                   6                0</span></span>
+<span><span class="co">#&gt;       73            9.837622                  0.0973086900                       2.69371836                   1                0</span></span>
+<span><span class="co">#&gt;       23            8.166919                  0.0009796011                       0.02711751                   0                0</span></span>
+<span><span class="co">#&gt;  n_edges_reversed</span></span>
+<span><span class="co">#&gt;                 0</span></span>
+<span><span class="co">#&gt;                 0</span></span>
+<span><span class="co">#&gt;                 0</span></span>
 <span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; === Without Case 100: Structure Changes ===</span></span>
@@ -818,27 +817,20 @@ cases.</p>
 <span><span class="co">#&gt; [1] TRUE</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">edge_inf</span><span class="op">$</span><span class="va">summary</span><span class="op">)</span></span>
-<span><span class="co">#&gt;   node1 node2 full_weight inclusion_prop positive_prop negative_prop zero_prop mean_loo_weight</span></span>
-<span><span class="co">#&gt; 1    x1    x2   0.1009283              1             1             0         0       0.1005324</span></span>
-<span><span class="co">#&gt; 2    x1    x3   0.3130854              1             1             0         0       0.3119608</span></span>
-<span><span class="co">#&gt; 3    x2    x3   0.1510411              1             1             0         0       0.1497677</span></span>
-<span><span class="co">#&gt; 4    x1    x4   0.1550615              1             1             0         0       0.1545819</span></span>
-<span><span class="co">#&gt; 5    x2    x4   0.0000000              0             0             0         1       0.0000000</span></span>
-<span><span class="co">#&gt; 6    x3    x4   0.0000000              0             0             0         1       0.0000000</span></span>
-<span><span class="co">#&gt;   sd_loo_weight min_loo_weight max_loo_weight max_abs_change most_influential_case n_max_ties</span></span>
-<span><span class="co">#&gt; 1   0.009827643     0.06323096      0.1412527     0.04032434                    81          1</span></span>
-<span><span class="co">#&gt; 2   0.009063805     0.26073503      0.3377283     0.05235038                   100          1</span></span>
-<span><span class="co">#&gt; 3   0.011981002     0.08821898      0.1800275     0.06282212                   100          1</span></span>
-<span><span class="co">#&gt; 4   0.009165411     0.11989945      0.1952236     0.04016209                    29          1</span></span>
-<span><span class="co">#&gt; 5   0.000000000     0.00000000      0.0000000     0.00000000                    NA          0</span></span>
-<span><span class="co">#&gt; 6   0.000000000     0.00000000      0.0000000     0.00000000                    NA          0</span></span>
-<span><span class="co">#&gt;   n_disappeared n_appeared n_reversed</span></span>
-<span><span class="co">#&gt; 1             0          0          0</span></span>
-<span><span class="co">#&gt; 2             0          0          0</span></span>
-<span><span class="co">#&gt; 3             0          0          0</span></span>
-<span><span class="co">#&gt; 4             0          0          0</span></span>
-<span><span class="co">#&gt; 5             0          0          0</span></span>
-<span><span class="co">#&gt; 6             0          0          0</span></span></code></pre></div>
+<span><span class="co">#&gt;   node1 node2 full_weight inclusion_prop positive_prop negative_prop zero_prop mean_loo_weight sd_loo_weight min_loo_weight</span></span>
+<span><span class="co">#&gt; 1    x1    x2   0.1009283              1             1             0         0       0.1005324   0.009827643     0.06323096</span></span>
+<span><span class="co">#&gt; 2    x1    x3   0.3130854              1             1             0         0       0.3119608   0.009063805     0.26073503</span></span>
+<span><span class="co">#&gt; 3    x2    x3   0.1510411              1             1             0         0       0.1497677   0.011981002     0.08821898</span></span>
+<span><span class="co">#&gt; 4    x1    x4   0.1550615              1             1             0         0       0.1545819   0.009165411     0.11989945</span></span>
+<span><span class="co">#&gt; 5    x2    x4   0.0000000              0             0             0         1       0.0000000   0.000000000     0.00000000</span></span>
+<span><span class="co">#&gt; 6    x3    x4   0.0000000              0             0             0         1       0.0000000   0.000000000     0.00000000</span></span>
+<span><span class="co">#&gt;   max_loo_weight max_abs_change most_influential_case n_max_ties n_disappeared n_appeared n_reversed</span></span>
+<span><span class="co">#&gt; 1      0.1412527     0.04032434                    81          1             0          0          0</span></span>
+<span><span class="co">#&gt; 2      0.3377283     0.05235038                   100          1             0          0          0</span></span>
+<span><span class="co">#&gt; 3      0.1800275     0.06282212                   100          1             0          0          0</span></span>
+<span><span class="co">#&gt; 4      0.1952236     0.04016209                    29          1             0          0          0</span></span>
+<span><span class="co">#&gt; 5      0.0000000     0.00000000                    NA          0             0          0          0</span></span>
+<span><span class="co">#&gt; 6      0.0000000     0.00000000                    NA          0             0          0          0</span></span></code></pre></div>
 <p>Researchers can also examine a specific edge of substantive interest.
 For example, consider the edge between <code>x2</code> and
 <code>x6</code>.</p>
@@ -854,12 +846,10 @@ For example, consider the edge between <code>x2</code> and
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">edge_summary</span></span>
-<span><span class="co">#&gt;    node1 node2 full_weight inclusion_prop positive_prop negative_prop zero_prop</span></span>
-<span><span class="co">#&gt; 12    x2    x6  0.03809212           0.97          0.97             0      0.03</span></span>
-<span><span class="co">#&gt;    mean_loo_weight sd_loo_weight min_loo_weight max_loo_weight max_abs_change</span></span>
-<span><span class="co">#&gt; 12      0.03724718   0.009665505              0     0.06388358     0.03809212</span></span>
-<span><span class="co">#&gt;    most_influential_case n_max_ties n_disappeared n_appeared n_reversed</span></span>
-<span><span class="co">#&gt; 12                    48          3             3          0          0</span></span>
+<span><span class="co">#&gt;    node1 node2 full_weight inclusion_prop positive_prop negative_prop zero_prop mean_loo_weight sd_loo_weight min_loo_weight</span></span>
+<span><span class="co">#&gt; 12    x2    x6  0.03809212           0.97          0.97             0      0.03      0.03724718   0.009665505              0</span></span>
+<span><span class="co">#&gt;    max_loo_weight max_abs_change most_influential_case n_max_ties n_disappeared n_appeared n_reversed</span></span>
+<span><span class="co">#&gt; 12     0.06388358     0.03809212                    48          3             3          0          0</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span></span>
 <span>  <span class="va">edge_details</span>,</span>
@@ -1204,8 +1194,9 @@ plot of chunk influence-plot
 </h3>
 <p><code><a href="../reference/plot.looAnalysis.html">loo_plot()</a></code> (or <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> applied to a
 <code>looAnalysis</code> object) generates a side-by-side network
-comparison before and after removing an influential case. It highlights
-topological changes with thick lines.</p>
+comparison before and after removing an influential case. Blue edges
+mark disappearances, appearances, and sign reversals. Line width
+reflects the absolute edge weight.</p>
 <p><strong>Accepted inputs:</strong></p>
 <ul>
 <li>A <code>looAnalysis</code> or <code>looMultiAnalysis</code> object

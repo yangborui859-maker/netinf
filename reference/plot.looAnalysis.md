@@ -1,9 +1,9 @@
 # Plot Method for looAnalysis and looMultiAnalysis Objects
 
 Visualizes the structural changes in a network before and after removing
-an influential case. Topological changes (disappeared, appeared, and
-reversed edges) are highlighted with thick blue solid lines, while
-unchanged edges are shown in thin black solid lines.
+an influential case. Disappeared, appeared, and sign-reversed edges are
+highlighted in blue. By default, edge widths reflect absolute edge
+weights on a shared scale within each pair of panels.
 
 ## Usage
 
@@ -30,7 +30,11 @@ plot(x, n = 1, qgraph_args = list(), ...)
 
 - qgraph_args:
 
-  Additional arguments passed to `qgraph`.
+  Additional arguments passed to
+  [`qgraph::qgraph()`](https://rdrr.io/pkg/qgraph/man/qgraph.html).
+  `edge.width`, if supplied, must be a finite, non-negative numeric
+  scalar. A positive `maximum` can extend the shared scale beyond the
+  largest absolute edge weight in the pair.
 
 - ...:
 

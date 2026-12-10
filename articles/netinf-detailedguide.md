@@ -156,8 +156,7 @@ boot_res <- bootnet_with_indices(
 class(boot_res)
 #> [1] "bootnetWithIndices" "bootnet"
 names(boot_res)
-#> [1] "sampleTable" "bootTable"   "sample"      "boots"       "type"        "sampleSize"
-#> [7] "bootIndices"
+#> [1] "sampleTable" "bootTable"   "sample"      "boots"       "type"        "sampleSize"  "bootIndices"
 ```
 
 In addition to the `bootnet` objects (`sample`, `boots`, `sampleTable`,
@@ -484,14 +483,14 @@ print(loo_res, detailed = TRUE)  # Set detailed = TRUE to print all results
 #>                    0               1
 #>
 #> Top 3 cases ranked by Total Structural Changes:
-#>  case_id empirical_influence global_weight-strength_change global_weight-strength_change(%)
-#>      100           10.554229                  0.7557114974                      20.91975478
-#>       73            9.837622                  0.0973086900                       2.69371836
-#>       23            8.166919                  0.0009796011                       0.02711751
-#>  n_edges_disappeared n_edges_appeared n_edges_reversed
-#>                    6                0                0
-#>                    1                0                0
-#>                    0                0                0
+#>  case_id empirical_influence global_weight-strength_change global_weight-strength_change(%) n_edges_disappeared n_edges_appeared
+#>      100           10.554229                  0.7557114974                      20.91975478                   6                0
+#>       73            9.837622                  0.0973086900                       2.69371836                   1                0
+#>       23            8.166919                  0.0009796011                       0.02711751                   0                0
+#>  n_edges_reversed
+#>                 0
+#>                 0
+#>                 0
 #>
 #>
 #> === Without Case 100: Structure Changes ===
@@ -618,27 +617,20 @@ edge_inf[c("n_cases", "n_total_cases", "complete_loo")]
 #> [1] TRUE
 
 head(edge_inf$summary)
-#>   node1 node2 full_weight inclusion_prop positive_prop negative_prop zero_prop mean_loo_weight
-#> 1    x1    x2   0.1009283              1             1             0         0       0.1005324
-#> 2    x1    x3   0.3130854              1             1             0         0       0.3119608
-#> 3    x2    x3   0.1510411              1             1             0         0       0.1497677
-#> 4    x1    x4   0.1550615              1             1             0         0       0.1545819
-#> 5    x2    x4   0.0000000              0             0             0         1       0.0000000
-#> 6    x3    x4   0.0000000              0             0             0         1       0.0000000
-#>   sd_loo_weight min_loo_weight max_loo_weight max_abs_change most_influential_case n_max_ties
-#> 1   0.009827643     0.06323096      0.1412527     0.04032434                    81          1
-#> 2   0.009063805     0.26073503      0.3377283     0.05235038                   100          1
-#> 3   0.011981002     0.08821898      0.1800275     0.06282212                   100          1
-#> 4   0.009165411     0.11989945      0.1952236     0.04016209                    29          1
-#> 5   0.000000000     0.00000000      0.0000000     0.00000000                    NA          0
-#> 6   0.000000000     0.00000000      0.0000000     0.00000000                    NA          0
-#>   n_disappeared n_appeared n_reversed
-#> 1             0          0          0
-#> 2             0          0          0
-#> 3             0          0          0
-#> 4             0          0          0
-#> 5             0          0          0
-#> 6             0          0          0
+#>   node1 node2 full_weight inclusion_prop positive_prop negative_prop zero_prop mean_loo_weight sd_loo_weight min_loo_weight
+#> 1    x1    x2   0.1009283              1             1             0         0       0.1005324   0.009827643     0.06323096
+#> 2    x1    x3   0.3130854              1             1             0         0       0.3119608   0.009063805     0.26073503
+#> 3    x2    x3   0.1510411              1             1             0         0       0.1497677   0.011981002     0.08821898
+#> 4    x1    x4   0.1550615              1             1             0         0       0.1545819   0.009165411     0.11989945
+#> 5    x2    x4   0.0000000              0             0             0         1       0.0000000   0.000000000     0.00000000
+#> 6    x3    x4   0.0000000              0             0             0         1       0.0000000   0.000000000     0.00000000
+#>   max_loo_weight max_abs_change most_influential_case n_max_ties n_disappeared n_appeared n_reversed
+#> 1      0.1412527     0.04032434                    81          1             0          0          0
+#> 2      0.3377283     0.05235038                   100          1             0          0          0
+#> 3      0.1800275     0.06282212                   100          1             0          0          0
+#> 4      0.1952236     0.04016209                    29          1             0          0          0
+#> 5      0.0000000     0.00000000                    NA          0             0          0          0
+#> 6      0.0000000     0.00000000                    NA          0             0          0          0
 ```
 
 Researchers can also examine a specific edge of substantive interest.
@@ -657,12 +649,10 @@ edge_details <- subset(
 )
 
 edge_summary
-#>    node1 node2 full_weight inclusion_prop positive_prop negative_prop zero_prop
-#> 12    x2    x6  0.03809212           0.97          0.97             0      0.03
-#>    mean_loo_weight sd_loo_weight min_loo_weight max_loo_weight max_abs_change
-#> 12      0.03724718   0.009665505              0     0.06388358     0.03809212
-#>    most_influential_case n_max_ties n_disappeared n_appeared n_reversed
-#> 12                    48          3             3          0          0
+#>    node1 node2 full_weight inclusion_prop positive_prop negative_prop zero_prop mean_loo_weight sd_loo_weight min_loo_weight
+#> 12    x2    x6  0.03809212           0.97          0.97             0      0.03      0.03724718   0.009665505              0
+#>    max_loo_weight max_abs_change most_influential_case n_max_ties n_disappeared n_appeared n_reversed
+#> 12     0.06388358     0.03809212                    48          3             3          0          0
 
 subset(
   edge_details,
@@ -992,8 +982,9 @@ plot of chunk influence-plot
 [`loo_plot()`](https://yangborui859-maker.github.io/netinf/reference/plot.looAnalysis.md)
 (or [`plot()`](https://rdrr.io/r/graphics/plot.default.html) applied to
 a `looAnalysis` object) generates a side-by-side network comparison
-before and after removing an influential case. It highlights topological
-changes with thick lines.
+before and after removing an influential case. Blue edges mark
+disappearances, appearances, and sign reversals. Line width reflects the
+absolute edge weight.
 
 **Accepted inputs:**
 

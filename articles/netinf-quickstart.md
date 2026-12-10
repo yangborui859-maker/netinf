@@ -133,6 +133,7 @@ loo_res <- leave_one_out_analysis(
   verbose            = FALSE
 )
 
+
 print(loo_res, detailed = TRUE)
 #> Leave-One-Out Analysis Results
 #> ==============================
@@ -210,6 +211,8 @@ loo_thr <- leave_one_out_analysis(
   verbose            = FALSE
 )
 
+
+
 print(loo_thr, detailed = TRUE)
 #> Leave-One-Out Analysis Results
 #> ==============================
@@ -286,6 +289,7 @@ lmo_res <- leave_one_out_analysis(
   default          = "EBICglasso",
   verbose            = FALSE
 )
+
 
 print(lmo_res, detailed = TRUE)
 #> Leave-Multiple-Out Analysis Results
@@ -367,6 +371,7 @@ gcd_res <- calculate_centrality_gCD(
   verbose            = FALSE
 )
 
+
 print(gcd_res, n = 10)
 #>
 #> === Centrality generalized Cook's Distance (gCD) ===
@@ -406,8 +411,8 @@ the manual workflow.
 influence_plot(empic, largest_x = 3)
 ```
 
-![Empirical influence values by case, with the largest absolute values
-labeled](figure/quickstart-influence-plot-1.png)
+![plot of chunk
+quickstart-influence-plot](figure/quickstart-influence-plot-1.png)
 
 plot of chunk quickstart-influence-plot
 
@@ -418,8 +423,7 @@ plot of chunk quickstart-influence-plot
 loo_plot(loo_res, n = 1)
 ```
 
-![Network before and after removing the case with the most structural
-edge changes](figure/quickstart-loo-plot-1.png)
+![plot of chunk quickstart-loo-plot](figure/quickstart-loo-plot-1.png)
 
 plot of chunk quickstart-loo-plot
 
@@ -435,6 +439,11 @@ with positive, negative, and zero weights.
 edge_inclusion_plot(edge_inf, show_never_present = TRUE)
 ```
 
+![plot of chunk
+quickstart-edge-inclusion-plot](figure/quickstart-edge-inclusion-plot-1.png)
+
+plot of chunk quickstart-edge-inclusion-plot
+
 #### edge_influence_plot
 
 This plot takes the same `edgeInfluence` object and the names of two
@@ -446,6 +455,11 @@ weight minus LOO weight), with original case IDs and change types.
 edge_influence_plot(edge_inf, "x2", "x6")
 ```
 
+![plot of chunk
+quickstart-edge-influence-plot](figure/quickstart-edge-influence-plot-1.png)
+
+plot of chunk quickstart-edge-influence-plot
+
 #### gcds_plot
 
 ``` r
@@ -453,8 +467,8 @@ edge_influence_plot(edge_inf, "x2", "x6")
 gcds_plot(gcd_res, metrics = "Strength")
 ```
 
-![Mean absolute change in node strength versus generalized Cook's
-distance by case](figure/quickstart-gcds-strength-plot-1.png)
+![plot of chunk
+quickstart-gcds-strength-plot](figure/quickstart-gcds-strength-plot-1.png)
 
 plot of chunk quickstart-gcds-strength-plot
 
@@ -465,9 +479,8 @@ plot of chunk quickstart-gcds-strength-plot
 gcds_md_plot(gcd_res, data = test_data, metric = "Strength")
 ```
 
-![Mean absolute change in node strength versus Mahalanobis distance,
-with bubble size showing generalized Cook's
-distance](figure/quickstart-gcds-md-strength-plot-1.png)
+![plot of chunk
+quickstart-gcds-md-strength-plot](figure/quickstart-gcds-md-strength-plot-1.png)
 
 plot of chunk quickstart-gcds-md-strength-plot
 
