@@ -1,4 +1,4 @@
-# netinf (development version)
+# netinf 0.1.5
 
 * Added `calculate_edge_influence()` to summarize edge inclusion, sign,
   weight changes, and case-specific structural changes from existing
