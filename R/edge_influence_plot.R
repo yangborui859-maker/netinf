@@ -12,15 +12,6 @@
 #'   Use `0` to omit labels. The default is `5`.
 #'
 #' @return A `ggplot` object.
-#' @seealso [edge_inclusion_plot()]
-#' @examples
-#' data("test_data", package = "netinf")
-#' loo <- leave_one_out_analysis(
-#'   rep(0, nrow(test_data)), test_data,
-#'   top_n = 3, default = "EBICglasso", verbose = FALSE
-#' )
-#' edges <- calculate_edge_influence(loo, require_complete = FALSE)
-#' edge_influence_plot(edges, "x2", "x6")
 #' @export
 edge_influence_plot <- function(edge_result, node1, node2, largest_x = 5L) {
   if (!inherits(edge_result, "edgeInfluence")) {

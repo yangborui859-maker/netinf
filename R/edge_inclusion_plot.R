@@ -11,15 +11,6 @@
 #'   `FALSE`.
 #'
 #' @return A `ggplot` object.
-#' @seealso [edge_influence_plot()]
-#' @examples
-#' data("test_data", package = "netinf")
-#' loo <- leave_one_out_analysis(
-#'   rep(0, nrow(test_data)), test_data,
-#'   top_n = 3, default = "EBICglasso", verbose = FALSE
-#' )
-#' edges <- calculate_edge_influence(loo, require_complete = FALSE)
-#' edge_inclusion_plot(edges)
 #' @export
 edge_inclusion_plot <- function(edge_result, show_never_present = FALSE) {
   if (!inherits(edge_result, "edgeInfluence")) {

@@ -64,13 +64,21 @@ The analysis reuses the fitted networks without estimating new ones.
 }
 \examples{
 data("test_data", package = "netinf")
-# Illustrate selected-case LOO with a neutral screening vector.
-loo <- leave_one_out_analysis(
-  rep(0, nrow(test_data)), test_data,
-  top_n = 3, default = "EBICglasso", verbose = FALSE
+boot_res <- bootnet_with_indices(
+  test_data,
+  nBoots  = 100,        # for demonstration; use 5000+ in practice
+  default = "EBICglasso"
 )
-edges <- calculate_edge_influence(loo, require_complete = FALSE)
-head(edges$summary)
+empic <- calculate_empirical_influence(boot_res)
+
+loo_res <- leave_one_out_analysis(
+  empic, test_data,
+  top_n   = 3,
+  default = "EBICglasso",
+  verbose = FALSE
+)
+
+edges <- calculate_edge_influence(loo_res, require_complete = FALSE) # Only 3 LOO results included for demonstration.
 }
 \seealso{
 \code{\link[=leave_one_out_analysis]{leave_one_out_analysis()}}, \code{\link[=influence_diagnostic]{influence_diagnostic()}},

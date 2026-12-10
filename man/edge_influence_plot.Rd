@@ -24,15 +24,3 @@ Plots the signed edge-weight change for each evaluated deletion, using
 original case IDs and colors for the types of change. The subtitle reports
 the number of evaluated case deletions and the original sample size.
 }
-\examples{
-data("test_data", package = "netinf")
-loo <- leave_one_out_analysis(
-  rep(0, nrow(test_data)), test_data,
-  top_n = 3, default = "EBICglasso", verbose = FALSE
-)
-edges <- calculate_edge_influence(loo, require_complete = FALSE)
-edge_influence_plot(edges, "x2", "x6")
-}
-\seealso{
-\code{\link[=edge_inclusion_plot]{edge_inclusion_plot()}}
-}
