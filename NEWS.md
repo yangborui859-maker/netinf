@@ -1,3 +1,11 @@
+# netinf 0.1.5
+
+* Added `calculate_edge_influence()` to summarize edge inclusion, sign,
+  weight changes, and case-specific structural changes from existing
+  leave-one-out networks.
+* Added `edge_inclusion_plot()` and `edge_influence_plot()` to display edge
+  sign proportions and case-specific weight changes.
+
 # netinf 0.1.4
 * Revised the package description.
 

@@ -4,7 +4,9 @@
 #' influential cases identified by empirical influence values.
 #'
 #' @param influence_result Numeric vector of empirical influence values.
-#' @param data Original data frame.
+#' @param data Original data frame or matrix. For data without column names,
+#'   edge changes are reported using the fitted network's node labels when
+#'   available.
 #' @param remove_cases Optional numeric vector of case IDs to remove manually.
 #' @param threshold Optional threshold for selecting cases based on absolute
 #'   influence values.
@@ -37,6 +39,8 @@
 #' lower-priority argument is ignored.
 #' @return If `remove_cases` has length > 1, an object of class
 #'   `"looMultiAnalysis"`. Otherwise, an object of class `"looAnalysis"`.
+#'   The single-case result includes `n_total_cases` (the original sample
+#'   size) and `node_names` (the original data column names, if available).
 #' @examples
 #' data("test_data", package = "netinf")
 #'
@@ -134,6 +138,17 @@ if (!is.null(top_n)) {
   }
   direction <- match.arg(direction)
   influence_values <- influence_result
+  input_names <- colnames(data)
+
+  node_labels <- function(network) {
+    if (!is.null(input_names)) return(input_names)
+
+    labels <- colnames(network$graph)
+    if (is.null(labels)) labels <- rownames(network$graph)
+    if (is.null(labels)) labels <- network$labels
+    if (is.null(labels)) labels <- paste0("Node", seq_len(ncol(network$graph)))
+    labels
+  }
 
   if (!is.null(remove_cases) && length(remove_cases) > 1) {
 
@@ -157,7 +172,7 @@ if (!is.null(top_n)) {
 
     structure_changes <- diagnose_structure_change(full_graph,
                                                      graph_without,
-                                                     colnames(data),
+                                                     node_labels(full_network),
                                                      digits = digits)
 
     result <- list(
@@ -218,6 +233,7 @@ if (!is.null(top_n)) {
                                             ...)
 
   full_graph <- full_network$graph
+  labels <- node_labels(full_network)
   global_full <- sum(abs(full_graph[upper.tri(full_graph)]))
 
   results <- list()
@@ -240,7 +256,7 @@ if (!is.null(top_n)) {
 
     structure_changes <- diagnose_structure_change(full_graph,
                                                      graph_without,
-                                                     colnames(data),
+                                                     labels,
                                                      digits = digits)
 
     results[[i]] <- list(
@@ -280,6 +296,8 @@ if (!is.null(top_n)) {
     summary = summary_table,
     case_ids = candidate_ids,
     n_cases = length(candidate_ids),
+    n_total_cases = n,
+    node_names = input_names,
     selection_method = selection_method,
     direction = direction,
     full_network = full_network,

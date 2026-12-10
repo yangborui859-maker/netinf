@@ -28,7 +28,7 @@ This package contains the following three main parts:
 
 1. **Core components**: extracting case indices from bootstrap samples → computing empirical influence values → leave-one-out validation → computing centrality gCD
 2. **All-in-one function**: `influence_diagnostic()` performs all of the above in one call
-3. **Visualization**: three `plot` functions
+3. **Visualization**: plots for case, edge, and centrality diagnostics
 
 ## Table of contents
 
@@ -36,6 +36,7 @@ This package contains the following three main parts:
 - [Step 1: bootnet_with_indices](#step-1)
 - [Step 2: calculate_empirical_influence](#step-2)
 - [Step 3: leave_one_out_analysis](#step-3)
+  - [Summarize influence by edge](#summarize-influence-by-edge)
 - [Step 4: calculate_centrality_gCD](#step-4)
 - [All-in-one: influence_diagnostic](#all-in-one)
 - [Visualization](#visualization)
@@ -298,16 +299,17 @@ $\hat{G}^{(-i)}$ (or $\hat{G}^{(-S)}$) is compared to the full-sample network
 $\hat{G}$ on several dimensions:
 
 - **Global strength**: how much does the sum of absolute edge weights change?
-- **Edges disappeared**: present in $\hat{G}$, zero in $\hat{G}^{(-i)}$?
-- **Edges appeared**: zero in $\hat{G}$, present in $\hat{G}^{(-i)}$?
-- **Edges reversed sign**: which edge would be opposite direction?
+- **Disappearance** occurs when a nonzero weight becomes zero.
+- **Appearance** occurs when a zero weight becomes nonzero.
+- **Sign reversal** occurs when a positive weight becomes negative or a
+  negative weight becomes positive.
 
 ### Three selection methods
 
-The function needs to know **which cases to remove**. Supply one of three
-options: `remove_cases` (manual IDs), `threshold` (select by magnitude), or
-`top_n` (select the top N by magnitude). If **none** is supplied, the
-function defaults to **all cases**
+Choose cases with `remove_cases`, `threshold`, or `top_n`. Leave all three
+arguments unset with the default `direction = "both"` to evaluate every
+case individually. The table shows how the selection arguments work with
+that default.
 
 | Method | Argument | Behavior |
 |---|---|---|
@@ -320,19 +322,21 @@ If more than one is supplied, the priority is **`remove_cases` > `threshold`
 
 ### Direction
 
-For `threshold` and `top_n`, the `direction` argument controls which tail of
-the influence distribution to select:
+The `direction` argument filters cases using their empirical influence scores
+from Step 2. It applies to `threshold`, `top_n`, and the default selection
+used when all three case selection arguments are unset.
 
-- `"both"`: use $|\text{influence}|$ (default)
-- `"positive"`: only cases that increase global strength
-- `"negative"`: only cases that decrease global strength
+- `"both"` uses absolute scores.
+- `"positive"` selects cases with positive scores.
+- `"negative"` selects cases with negative scores.
 
 ### Two output classes
 
-- **One case removed at a time** (`remove_cases` has length 1, or
-  `threshold` / `top_n` produce one candidate): returns `looAnalysis`
-- **Multiple cases removed simultaneously** (`remove_cases` has length > 1):
-  returns `looMultiAnalysis`
+- **Separate single-case deletions** return `looAnalysis`. This includes
+  one manually selected case, any number of cases selected by `threshold`
+  or `top_n`, and the default run over all cases.
+- **One simultaneous deletion** of multiple cases with `remove_cases`
+  returns `looMultiAnalysis`.
 
 ## Basic usage
 
@@ -396,9 +400,111 @@ Columns:
 - `n_edges_disappeared`, `n_edges_appeared`, `n_edges_reversed`: counts of
   structural changes
 
-## Interpreting the output
+## Summarize influence by edge
 
-*Coming soon.After running*
+`calculate_edge_influence()` reuses the fitted networks from a `looAnalysis`
+object. It includes all $p(p-1)/2$ possible undirected edges among $p$ nodes, including edges
+whose estimated weights are zero in every fit. The `summary` table has
+one row per edge. The `details` table has one row per edge and evaluated
+deletion, with the original case ID, both weights, and their signed
+difference (full-sample weight minus case-deleted weight).
+
+`inclusion_prop` is the fraction of evaluated LOO fits with a nonzero
+weight. `positive_prop`, `negative_prop`, and `zero_prop` are the fractions
+with a weight greater than, less than, or exactly equal to zero.
+These proportions use the unrounded edge weights. The positive and
+negative proportions add up to inclusion, and all three sign proportions
+add up to one. The summary also counts disappearances, appearances, and
+sign reversals relative to the full-sample weight.
+
+Complete LOO fits a network after removing each original case individually.
+Selected-case LOO runs separate deletions for a subset of cases.
+`n_cases` gives the number of evaluated deletions, `n_total_cases` gives the
+original sample size, and `complete_loo` indicates full coverage. The
+denominator for the proportions is `n_cases` in both designs. In complete
+LOO it equals `n_total_cases`. The proportions describe sensitivity to
+deletion in the observed sample.
+
+In this example, we perform separate single-case deletions for all cases.
+
+```{r complete-loo, include = FALSE}
+loo_all <- leave_one_out_analysis(
+  influence_result = empic,
+  data             = data,
+  direction        = "both",
+  default          = "EBICglasso",
+  verbose          = FALSE
+)
+```
+
+The resulting LOO networks are passed to `calculate_edge_influence()`.
+
+```{r edge-influence-summary}
+edge_inf <- calculate_edge_influence(loo_all)
+
+edge_inf[c("n_cases", "n_total_cases", "complete_loo")]
+
+head(edge_inf$summary)
+```
+
+Researchers can also examine a specific edge of substantive interest.
+For example, consider the edge between `x2` and `x6`.
+
+```{r edge-influence-details}
+edge_summary <- subset(
+  edge_inf$summary,
+  node1 == "x2" & node2 == "x6"
+)
+
+edge_details <- subset(
+  edge_inf$details,
+  node1 == "x2" & node2 == "x6"
+)
+
+edge_summary
+
+subset(
+  edge_details,
+  change_type == "disappearance",
+  select = case_id
+)
+```
+
+For the `x2`–`x6` edge, the summary identifies the case with the largest
+absolute change and the details list cases whose deletion makes the edge
+disappear. These questions can yield different case IDs. For example, with
+a full-sample weight of 0.20, a deletion that produces zero makes the edge
+disappear with an absolute change of 0.20. A deletion that produces −0.10
+reverses the sign with an absolute change of 0.30.
+
+### Visualizing edge-level influence
+
+The following plots display the sign proportions across edges and the
+signed weight changes for a selected edge, respectively.
+
+```{r edge-inclusion-plot, fig.height = 8, fig.alt = "Proportions of positive, negative, and zero weights for each edge across leave-one-out networks"}
+edge_inclusion_plot(edge_inf)
+```
+
+```{r edge-specific-influence-plot, fig.alt = "Changes in the x2-x6 edge weight after individual case deletions, colored by change type"}
+edge_influence_plot(edge_inf, "x2", "x6")
+```
+
+### Selected-case LOO
+
+Alternatively, researchers may focus on a subset of candidate influential
+cases. For example, the three selected deletions in `loo_res` can be
+reused by setting `require_complete = FALSE`.
+
+```{r selected-case-edge-influence, eval = FALSE}
+edge_selected <- calculate_edge_influence(
+  loo_res,
+  require_complete = FALSE
+)
+```
+
+In this case, the function issues a warning about incomplete coverage,
+and all proportions are calculated using only the evaluated cases.
 
 ## Possible pitfalls
 
@@ -553,7 +659,7 @@ The next section shows how to run all four steps in **one call** with
 Step 1 (`bootnet_with_indices()`) is **optional** and depends on the input:
 if you pass raw data, the function runs four steps for you; if you pass an `bootnetWithIndices` object, the function skips the first step and reuses your existing bootstrap result. Which input to use depends on your workflow.
 
-```{r, eval = FALSE, purl = FALSE}
+```{r, purl = FALSE}
 diag <- influence_diagnostic(
   data               = data,
   nBoots             = 5000,
@@ -585,12 +691,12 @@ and [`calculate_centrality_gCD()`][calculate_centrality_gCD]).
 - A named numeric vector, matrix, or data frame
 
 **Example** using the all-in-one object:
-```{r}
+```{r influence-from-diagnostic-plot, fig.alt = "Empirical influence across cases, with the three largest absolute values labeled"}
 influence_plot(diag, largest_x = 3)
 ```
 
 **Or** using the output of  `calculate_empirical_influence()` directly:
-```{r}
+```{r influence-plot, fig.alt = "Empirical influence across cases, with the three largest absolute values labeled"}
 influence_plot(empic, largest_x = 3)
 ```
 
@@ -598,14 +704,15 @@ influence_plot(empic, largest_x = 3)
 
 `loo_plot()` (or `plot()` applied to a `looAnalysis` object) generates a
 side-by-side network comparison before and after removing an influential case.
-It highlights topological changes with thick lines.
+Blue edges mark disappearances, appearances, and sign reversals.
+Line width reflects the absolute edge weight.
 
 **Accepted inputs:**
 
 - A `looAnalysis` or `looMultiAnalysis` object (from [leave_one_out_analysis()])
 
 **Example** plotting the top 1 influential case of the input by default:
-```{r}
+```{r loo-plot, fig.alt = "Full-sample and case-deleted networks with changes in edge structure highlighted"}
 loo_plot(loo_res, n = 1)
 ```
 
@@ -620,12 +727,12 @@ y-axis, with a separate panel per centrality measure.
   `"diff_vectors"` attribute)
 
 **Example** using the all-in-one object:
-```{r}
+```{r gcds-strength-from-diagnostic-plot, fig.alt = "Mean absolute strength change versus generalized Cook's distance for cases selected by the diagnostic"}
 gcds_plot(diag, metrics = "Strength")
 ```
 
 **Or** using the output of `calculate_centrality_gCD()` directly:
-```{r}
+```{r gcds-strength-plot, fig.alt = "Mean absolute strength change versus generalized Cook's distance for cases 100, 75, 50, and 25"}
 gcds_plot(gcd_res, metrics = "Strength")
 ```
 
@@ -644,12 +751,12 @@ change (y), with bubble size representing gCD.
 
 **Example** using the all-in-one object:
 
-```{r}
+```{r gcds-md-strength-from-diagnostic-plot, fig.alt = "Mean absolute strength change versus Mahalanobis distance for cases selected by the diagnostic, with point size showing generalized Cook's distance"}
 gcds_md_plot(diag, data = data, metric = "Strength")
 ```
 
 **Or** using the output of Step 4 directly:
 
-```{r}
+```{r gcds-md-strength-plot, fig.alt = "Mean absolute strength change versus Mahalanobis distance for cases 100, 75, 50, and 25, with point size showing generalized Cook's distance"}
 gcds_md_plot(gcd_res, data = data, metric = "Strength")
 ```

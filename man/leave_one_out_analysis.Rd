@@ -19,7 +19,9 @@ leave_one_out_analysis(
 \arguments{
 \item{influence_result}{Numeric vector of empirical influence values.}
 
-\item{data}{Original data frame.}
+\item{data}{Original data frame or matrix. For data without column names,
+edge changes are reported using the fitted network's node labels when
+available.}
 
 \item{remove_cases}{Optional numeric vector of case IDs to remove manually.}
 
@@ -47,6 +49,8 @@ The \code{default} argument is required, e.g. \code{default = "EBICglasso"}.}
 \value{
 If \code{remove_cases} has length > 1, an object of class
 \code{"looMultiAnalysis"}. Otherwise, an object of class \code{"looAnalysis"}.
+The single-case result includes \code{n_total_cases} (the original sample
+size) and \code{node_names} (the original data column names, if available).
 }
 \description{
 Performs leave-one-out (or leave-multiple-out) analysis on candidate
