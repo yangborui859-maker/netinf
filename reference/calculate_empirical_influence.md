@@ -472,7 +472,7 @@ empic
 #> === Empirical Influence ===
 #> Summary Statistics of Influence Values:
 #>      Min   Median     Mean      Max       SD 
-#> -878.296   -5.062    0.000  771.052  341.731 
+#> -295.960   -7.706    0.000  319.386  122.642 
 #> 
 #> * Use `print(x, n = 5)` to view top cases, or `print(x, detailed = TRUE)` to view all.
 ```

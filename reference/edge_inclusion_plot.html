@@ -68,24 +68,7 @@ full-sample network and every evaluated LOO network. The default is
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A <code>ggplot</code> object.</p>
     </div>
-    <div class="section level2">
-    <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="edge_influence_plot.html">edge_influence_plot()</a></code></p></div>
-    </div>
 
-    <div class="section level2">
-    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"test_data"</span>, package <span class="op">=</span> <span class="st">"netinf"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">loo</span> <span class="op">&lt;-</span> <span class="fu"><a href="leave_one_out_analysis.html">leave_one_out_analysis</a></span><span class="op">(</span></span></span>
-<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">test_data</span><span class="op">)</span><span class="op">)</span>, <span class="va">test_data</span>,</span></span>
-<span class="r-in"><span>  top_n <span class="op">=</span> <span class="fl">3</span>, default <span class="op">=</span> <span class="st">"EBICglasso"</span>, verbose <span class="op">=</span> <span class="cn">FALSE</span></span></span>
-<span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">edges</span> <span class="op">&lt;-</span> <span class="fu"><a href="calculate_edge_influence.html">calculate_edge_influence</a></span><span class="op">(</span><span class="va">loo</span>, require_complete <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Incomplete LOO analysis. Only 3 of 100 cases were evaluated. Proportions describe evaluated cases only.</span>
-<span class="r-in"><span><span class="fu">edge_inclusion_plot</span><span class="op">(</span><span class="va">edges</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="edge_inclusion_plot-1.png" alt="" width="700" height="433"></span>
-</code></pre></div>
-    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 

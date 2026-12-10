@@ -524,16 +524,12 @@ diag <- influence_diagnostic(
   |===================================================================== |  99%
   |                                                                            
   |======================================================================| 100%
-#> Warning: A dense regularized network was selected (lambda < 0.1 * lambda.max). Recent work indicates a possible drop in specificity. Interpret the presence of the smallest edges with care. Setting threshold = TRUE will enforce higher specificity, at the cost of sensitivity.
-#> Warning: A dense regularized network was selected (lambda < 0.1 * lambda.max). Recent work indicates a possible drop in specificity. Interpret the presence of the smallest edges with care. Setting threshold = TRUE will enforce higher specificity, at the cost of sensitivity.
 #> Estimating Network. Using package::function:
 #>   - qgraph::EBICglasso for EBIC model selection
 #>     - using glasso::glasso
-#> Warning: A dense regularized network was selected (lambda < 0.1 * lambda.max). Recent work indicates a possible drop in specificity. Interpret the presence of the smallest edges with care. Setting threshold = TRUE will enforce higher specificity, at the cost of sensitivity.
 #> Estimating Network. Using package::function:
 #>   - qgraph::EBICglasso for EBIC model selection
 #>     - using glasso::glasso
-#> Warning: A dense regularized network was selected (lambda < 0.1 * lambda.max). Recent work indicates a possible drop in specificity. Interpret the presence of the smallest edges with care. Setting threshold = TRUE will enforce higher specificity, at the cost of sensitivity.
 
 diag
 #> Influence Diagnostic Results
@@ -545,8 +541,8 @@ diag
 #> 
 #> === Empirical Influence ===
 #> Summary Statistics of Influence Values:
-#>      Min   Median     Mean      Max       SD 
-#> -295.960   -7.706    0.000  319.386  122.642 
+#>       Min    Median      Mean       Max        SD 
+#> -1041.170   -10.100     0.000  1427.752   551.790 
 #> 
 #> * Use `print(x, n = 5)` to view top cases, or `print(x, detailed = TRUE)` to view all.
 #> 
@@ -573,15 +569,15 @@ diag
 #> 
 #> Metric: Strength
 #>    Min Median   Mean    Max 
-#>  0.013  0.021  0.021  0.029 
+#>  0.042  0.043  0.043  0.045 
 #> 
 #> Metric: Closeness
 #>    Min Median   Mean    Max 
-#>  0.019  0.019  0.019  0.020 
+#>  0.067  0.142  0.142  0.216 
 #> 
 #> Metric: Betweenness
 #>    Min Median   Mean    Max 
-#>   0.00   1.16   1.16   2.32 
+#>  0.561  0.561  0.561  0.561 
 #> 
 #> * Use `print(x, n = 5)` to view top cases per metric, or `print(x, detailed = TRUE)` to view all.
 ```
