@@ -1,13 +1,16 @@
 #' Plot Method for looAnalysis and looMultiAnalysis Objects
 #'
 #' Visualizes the structural changes in a network before and after removing an
-#' influential case. Topological changes (disappeared, appeared, and reversed edges)
-#' are highlighted with thick blue solid lines, while unchanged edges are shown in
-#' thin black solid lines.
+#' influential case. Disappeared, appeared, and sign-reversed edges are
+#' highlighted in blue. By default, edge widths reflect absolute edge weights
+#' on a shared scale within each pair of panels.
 #'
 #' @param x An object of class `"looAnalysis"` or `"looMultiAnalysis"`.
 #' @param n Integer. Number of top influential cases to plot side-by-side. Default is 1.
-#' @param qgraph_args Additional arguments passed to \code{qgraph}.
+#' @param qgraph_args Additional arguments passed to [qgraph::qgraph()].
+#'   `edge.width`, if supplied, must be a finite, non-negative numeric scalar.
+#'   A positive `maximum` can extend the shared scale beyond the largest
+#'   absolute edge weight in the pair.
 #' @param ... Additional arguments (currently unused).
 #'
 #' @return Invisibly returns \code{NULL}.
@@ -32,6 +35,33 @@ plot.looAnalysis <- function(x, n = 1, qgraph_args = list(), ...) {
     red_nets <- x$reduced_networks[target_idx]
   }
 
+  base_args <- list(
+    layout       = "circle",
+    vsize        = 4,
+    labels       = FALSE,
+    color        = "tomato",
+    border.color = "black",
+    fade         = FALSE,
+    rescale      = FALSE,
+    negDashed    = FALSE,
+    weighted     = TRUE,
+    cut          = 0
+  )
+  plot_args <- utils::modifyList(base_args, qgraph_args)
+  edge_width <- plot_args[["edge.width"]]
+  if (!is.null(edge_width) &&
+      (!is.numeric(edge_width) || length(edge_width) != 1L ||
+       !is.null(dim(edge_width)) || !is.finite(edge_width) || edge_width < 0)) {
+    stop("'qgraph_args$edge.width' must be a finite, non-negative numeric scalar.",
+         call. = FALSE)
+  }
+  requested_max <- plot_args[["maximum"]]
+  if (!is.numeric(requested_max) || length(requested_max) != 1L ||
+      !is.null(dim(requested_max)) || !is.finite(requested_max) || requested_max <= 0) {
+    requested_max <- 0
+  }
+
+  max_w_full <- max(0, abs(full_net), na.rm = TRUE)
   n_cases <- length(case_ids_to_plot)
   op <- graphics::par(no.readonly = TRUE)
   on.exit(graphics::par(op), add = TRUE)
@@ -45,14 +75,13 @@ plot.looAnalysis <- function(x, n = 1, qgraph_args = list(), ...) {
     appeared_idx    <- which(full_net == 0 & W_red != 0, arr.ind = TRUE)
     reversed_idx    <- which(full_net * W_red < 0, arr.ind = TRUE)
 
-    max_w_full <- max(abs(full_net))
-    max_w_red  <- max(abs(W_red))
+    max_w_red <- max(0, abs(W_red), na.rm = TRUE)
+    common_max <- max(max_w_full, max_w_red, requested_max)
+    pair_args <- plot_args
+    pair_args$maximum <- if (is.finite(common_max) && common_max > 0) common_max else NULL
 
     edge_colors_full <- matrix("transparent", nrow(full_net), ncol(full_net))
-    edge_widths_full <- matrix(1, nrow(full_net), ncol(full_net))
-
     edge_colors_red <- matrix("transparent", nrow(W_red), ncol(W_red))
-    edge_widths_red <- matrix(1, nrow(W_red), ncol(W_red))
 
     for (r in 1:nrow(full_net)) {
       for (c in 1:ncol(full_net)) {
@@ -71,7 +100,6 @@ plot.looAnalysis <- function(x, n = 1, qgraph_args = list(), ...) {
       for (k in seq_len(nrow(disappeared_idx))) {
         r <- disappeared_idx[k, 1]; c <- disappeared_idx[k, 2]
         edge_colors_full[r, c] <- "blue"; edge_colors_full[c, r] <- "blue"
-        edge_widths_full[r, c] <- 4; edge_widths_full[c, r] <- 4
       }
     }
 
@@ -79,7 +107,6 @@ plot.looAnalysis <- function(x, n = 1, qgraph_args = list(), ...) {
       for (k in seq_len(nrow(appeared_idx))) {
         r <- appeared_idx[k, 1]; c <- appeared_idx[k, 2]
         edge_colors_red[r, c] <- "blue"; edge_colors_red[c, r] <- "blue"
-        edge_widths_red[r, c] <- 4; edge_widths_red[c, r] <- 4
       }
     }
 
@@ -87,34 +114,18 @@ plot.looAnalysis <- function(x, n = 1, qgraph_args = list(), ...) {
       for (k in seq_len(nrow(reversed_idx))) {
         r <- reversed_idx[k, 1]; c <- reversed_idx[k, 2]
         edge_colors_full[r, c] <- "blue"; edge_colors_full[c, r] <- "blue"
-        edge_widths_full[r, c] <- 4; edge_widths_full[c, r] <- 4
 
         edge_colors_red[r, c] <- "blue"; edge_colors_red[c, r] <- "blue"
-        edge_widths_red[r, c] <- 4; edge_widths_red[c, r] <- 4
       }
     }
 
-    base_args <- list(
-      layout       = "circle",
-      vsize        = 4,
-      labels       = FALSE,
-      color        = "tomato",
-      border.color = "black",
-      fade         = FALSE,
-      rescale      = FALSE,
-      negDashed    = FALSE
-    )
-    final_args <- utils::modifyList(base_args, qgraph_args)
-
-    args_l <- final_args
+    args_l <- pair_args
     args_l$edge.color <- edge_colors_full
-    args_l$edge.width <- edge_widths_full
     do.call(qgraph::qgraph, c(list(input = full_net,
                                    title = if(i==1) "Full Sample Network" else ""), args_l))
 
-    args_r <- final_args
+    args_r <- pair_args
     args_r$edge.color <- edge_colors_red
-    args_r$edge.width <- edge_widths_red
     do.call(qgraph::qgraph, c(list(input = W_red,
                                    title = paste0("Without Case ", case_label)), args_r))
   }

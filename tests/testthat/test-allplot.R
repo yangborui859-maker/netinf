@@ -281,3 +281,58 @@ test_that("gcds_md_plot: invalid metric raises an error", {
     "should be one of"
   )
 })
+
+with_loo_plot_device <- function(code) {
+  grDevices::pdf(NULL)
+  on.exit(grDevices::dev.off(), add = TRUE)
+  force(code)
+}
+
+test_that("loo_plot renders single and joint deletions without width warnings", {
+  with_loo_plot_device({
+    expect_warning(loo_plot(shared_loo), NA)
+    expect_warning(plot(shared_loo_multi, qgraph_args = list(edge.width = 2)), NA)
+
+    empty <- shared_loo
+    empty$full_network$graph[,] <- 0
+    empty$reduced_networks[[1L]]$graph[,] <- 0
+    expect_warning(loo_plot(empty), NA)
+
+    expect_error(loo_plot(shared_loo, qgraph_args = list(edge.width = c(1, 4))),
+                 "edge\\.width.*scalar|scalar.*edge\\.width")
+  })
+})
+
+test_that("loo_plot gives weighted qgraph panels a common scale", {
+  if (!"local_mocked_bindings" %in% getNamespaceExports("testthat")) {
+    skip("This test requires testthat's local_mocked_bindings()")
+  }
+  full <- make_g3(.40, -.20, 0)
+  reduced <- make_g3(0, .10, .70)
+  loo <- shared_loo
+  loo$full_network$graph <- full
+  loo$reduced_networks[[1L]]$graph <- reduced
+
+  calls <- list()
+  local_mocked_bindings(
+    qgraph = function(...) {
+      calls[[length(calls) + 1L]] <<- list(...)
+      graphics::plot.new()
+      invisible(NULL)
+    },
+    .package = "qgraph"
+  )
+  with_loo_plot_device({
+    loo_plot(loo)
+    loo_plot(loo, qgraph_args = list(maximum = 1, edge.width = 2))
+  })
+
+  expect_length(calls, 4L)
+  expect_identical(lapply(calls, `[[`, "input"), rep(list(full, reduced), 2L))
+  expect_equal(vapply(calls, `[[`, numeric(1), "maximum"), c(.70, .70, 1, 1))
+  expect_identical(lapply(calls[3:4], `[[`, "edge.width"), list(2, 2))
+  expect_identical(calls[[1L]]$edge.color[1L, 2L], "blue")
+  expect_identical(calls[[2L]]$edge.color[2L, 3L], "blue")
+  expect_identical(calls[[1L]]$edge.color[1L, 3L], "blue")
+  expect_identical(calls[[2L]]$edge.color[1L, 3L], "blue")
+})

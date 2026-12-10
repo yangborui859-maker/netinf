@@ -17,7 +17,10 @@ loo_plot(x, n = 1, qgraph_args = list(), ...)
 
 \item{n}{Integer. Number of top influential cases to plot side-by-side. Default is 1.}
 
-\item{qgraph_args}{Additional arguments passed to \code{qgraph}.}
+\item{qgraph_args}{Additional arguments passed to \code{\link[qgraph:qgraph]{qgraph::qgraph()}}.
+\code{edge.width}, if supplied, must be a finite, non-negative numeric scalar.
+A positive \code{maximum} can extend the shared scale beyond the largest
+absolute edge weight in the pair.}
 
 \item{...}{Additional arguments (currently unused).}
 }
@@ -26,7 +29,7 @@ Invisibly returns \code{NULL}.
 }
 \description{
 Visualizes the structural changes in a network before and after removing an
-influential case. Topological changes (disappeared, appeared, and reversed edges)
-are highlighted with thick blue solid lines, while unchanged edges are shown in
-thin black solid lines.
+influential case. Disappeared, appeared, and sign-reversed edges are
+highlighted in blue. By default, edge widths reflect absolute edge weights
+on a shared scale within each pair of panels.
 }
